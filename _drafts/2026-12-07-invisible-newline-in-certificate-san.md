@@ -144,12 +144,17 @@ The certificate authority signed what it received, so the fault sits in the requ
 
 The MMC wizard sends the request straight to the CA, so there is no CSR file to inspect first. If your workflow does produce a CSR file, check its bytes too. `openssl req -in request.csr -noout -text` hides the line feed the same way the certificate viewer does and prints only an empty line after the name. `openssl asn1parse -in request.csr` prints the SAN as a hex dump, which must not end in `0A`.
 
-A cheap guard is to test the clipboard before pasting:
+A cheap guard is to test the clipboard before pasting. Define the function once, copy the name, then type `Test-ClipboardName`. Pasting the command instead would overwrite the name you want to test.
 
 ```powershell
-$name = Get-Clipboard -Raw
-if ($name -notmatch '\A[A-Za-z0-9.-]+\z') { throw 'The clipboard does not hold a clean DNS name' }
+function Test-ClipboardName {
+    $name = Get-Clipboard -Raw
+    if ($name -match '\A[A-Za-z0-9.-]+\z') { "Clean: $name" }
+    else { Write-Warning 'The clipboard does not hold a clean DNS name' }
+}
 ```
+
+A clean name prints `Clean: web01.app.example.com`. A name with a line break, or anything else, gives the warning.
 
 The pattern ends in `\z` on purpose. In .NET, `$` also matches before a line feed at the end of the string, so the usual `^...$` pattern accepts exactly the name this post is about. `-Raw` matters as well. Without it PowerShell splits the clipboard into lines, and the line feed is gone before the test sees it. The same pattern works in a script for every name that goes into a request.
 
