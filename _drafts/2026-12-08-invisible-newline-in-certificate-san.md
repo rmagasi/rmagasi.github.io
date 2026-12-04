@@ -54,7 +54,10 @@ Two independent TLS stacks agreeing on a mismatch told me the problem was in the
 
 ### Why you cannot see it
 
-Certificate viewers render the SAN as text. A trailing line feed renders as nothing, so the name with and without it looks identical in a single-line field.
+Certificate viewers render the SAN as text. A trailing line feed renders as nothing, so the name with and without it looks identical in a single-line field. The screenshots in this post come from two lab certificates I built to reproduce the problem, one with a clean SAN and one with a trailing line feed.
+
+![Windows certificate viewer showing the SAN of the broken certificate](/assets/img/posts/invisible-newline-in-certificate-san-viewer.png){: w="500" }
+_The Windows certificate viewer shows the SAN of the broken lab certificate. Nothing hints at the extra byte._
 
 ### Look at the bytes
 
@@ -96,14 +99,17 @@ The bytes are a small DER structure. Here is the broken one, piece by piece:
 
 In the correct certificate the same fields read `30 17`, `82 15` and no `0a`. Hostname matching compares exact strings, so a 22-character name can never equal a 21-character hostname. `certutil -v -dump suspect.cer` prints the same bytes if you would rather not use PowerShell.
 
+![PowerShell output for a good and a broken certificate](/assets/img/posts/invisible-newline-in-certificate-san-bytes.png){: w="750" }
+_Both lab certificates side by side. The broken one is one byte longer and ends in `0a`._
+
+The screenshot also shows the only visual hint I found. `Format($false)` on the SAN extension prints an empty line after the name for the broken certificate, and none for the good one.
+
 > To see what a live server presents without exporting anything, run `curl.exe -v https://web01.app.example.com/`. On Windows it names the exact reason, as in the error above.
 {: .prompt-tip }
 
 ### Fix the request, not the server
 
-The certificate authority signed what it received, so the fault sits in the request. A trailing line feed typically comes from a value read from a text file or command output that kept its line break, from a pasted line, or from a script variable that was never trimmed.
-
-<!-- TODO Robert: add the real cause here once known, or delete the sentence above. -->
+The certificate authority signed what it received, so the fault sits in the request. A trailing line feed typically comes from a copy and paste, from a value read from a text file or command output that kept its line break, or from a script variable that was never trimmed. In my case it was most likely a copy and paste, but I did not verify that.
 
 1. Roll back to the previous certificate and rebind it everywhere the new one was bound
 2. Check the CSR before submitting it: `certutil -dump request.csr`, or `openssl req -in request.csr -noout -text`
@@ -119,9 +125,7 @@ if ($bad) { 'Non-printable character found in SAN' }
 
 ## Why it matters beyond the browser
 
-The browser warning is the visible part. The same certificate secures Secure XML between StoreFront and the controllers, and StoreFront validates it like any other client. A certificate that cannot match its own name is expected to get the controllers marked as failed and bypassed for a while, so capacity and redundancy quietly disappear.
-
-<!-- TODO Robert: add what StoreFront actually showed (event log entries, failed controllers) if you saw it, otherwise leave as it is. -->
+The browser warning is the visible part. The same certificate secures Secure XML between StoreFront and the controllers, and StoreFront validates it like any other client. The StoreFront event log showed errors about HTTPS connection problems. That is what a certificate that cannot match its own name looks like to a service that validates it.
 
 ## The Result
 
