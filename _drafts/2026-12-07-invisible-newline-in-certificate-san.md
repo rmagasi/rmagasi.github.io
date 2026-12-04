@@ -10,7 +10,7 @@ image:
   alt: "Certificate SAN with an invisible trailing line feed"
 ---
 
-The certificate on StoreFront and the Delivery Controllers had to be replaced. The same certificate also serves Web Studio, Director and the Secure XML traffic between StoreFront and the controllers. After binding the new one, the browser rejected it, although the name in the certificate was right. Only the raw bytes of the SAN showed why.
+The new certificate showed the right name, and the browser still rejected it for a name mismatch. Only the raw bytes of the SAN showed why.
 
 > **Quick answer**
 >
@@ -19,7 +19,7 @@ The certificate on StoreFront and the Delivery Controllers had to be replaced. T
 
 ## The Situation
 
-I noticed the problem when I opened Web Studio and Director in the browser. Edge showed `Not secure` and the DevTools Security panel reported this:
+The certificate on StoreFront and the Delivery Controllers was due for replacement. It also serves Web Studio, Director and the Secure XML traffic between StoreFront and the controllers. With the new one bound, I opened Web Studio and Director in the browser. Edge showed `Not secure` and the DevTools Security panel reported this:
 
 ```plaintext
 net::ERR_CERT_COMMON_NAME_INVALID
@@ -31,17 +31,17 @@ net::ERR_CERT_COMMON_NAME_INVALID
 schannel: SNI or certificate check failed: SEC_E_WRONG_PRINCIPAL (0x80090322) - The target principal name is incorrect.
 ```
 
-Two different TLS stacks, same verdict: the name does not match. Yet everything I could see looked fine. The server was reached as `web01.app.example.com`, the SAN showed `DNS Name=web01.app.example.com`, and the certificate was valid, freshly issued and really presented by the server.
+Two different TLS stacks, same verdict: the name does not match. Yet everything I could see looked fine. I reached the server as `web01.app.example.com`, the SAN showed `DNS Name=web01.app.example.com`, and the certificate was valid, freshly issued and the one the server actually presented.
 
 **Environment**
 
-- Certificate issued by an internal enterprise CA
+- Certificate issued by an internal enterprise CA, requested with the Certificates MMC snap-in (Request New Certificate)
 - Used by StoreFront and the Delivery Controllers: Web Studio, Director and Secure XML over HTTPS
 - Clients: Edge (Chromium), `curl.exe` with Schannel, the StoreFront Telemetry Service (.NET)
 
 ## What I Tried First
 
-The usual suspects were ruled out quickly:
+I ruled out the usual suspects first:
 
 - **Missing SAN.** This is the classic cause of this error. Chromium-based browsers match the hostname against the SAN only and have ignored the CN since Chrome 58. The SAN was there and showed the right name.
 - **Stale browser state.** A fresh tab with DevTools open showed the same error.
@@ -51,7 +51,7 @@ That left the certificate itself.
 
 ## The Solution
 
-### Why you cannot see it
+### Why you can't see it
 
 Certificate viewers render the SAN as text. A trailing line feed renders as nothing, so the name with and without it looks identical in a single-line field. The screenshots in this post come from two lab certificates I built to reproduce the problem, one with a clean SAN and one with a trailing line feed. Both carry a single name to keep the bytes readable.
 
@@ -123,7 +123,7 @@ The bytes are a small DER structure. Here is the broken one, piece by piece:
 | `77 65 62 ... 6d` | The text `web01.app.example.com`, 21 characters |
 | `0a` | A line feed, the 22nd character |
 
-In the correct certificate the same fields read `30 17`, `82 15` and no `0a`. A client compares the hostname with the name in the certificate label by label, and only upper and lower case may differ ([RFC 9525, section 6.3](https://datatracker.ietf.org/doc/html/rfc9525#section-6.3)). A 22-character name can never equal a 21-character hostname. `certutil -v -dump suspect.cer` prints the same bytes if you would rather not use PowerShell.
+In the correct certificate the same fields read `30 17`, `82 15` and no `0a`. A client compares the hostname with the name in the certificate label by label, and only upper and lower case may differ ([RFC 9525, section 6.3](https://datatracker.ietf.org/doc/html/rfc9525#section-6.3)). A 22-character name can never equal a 21-character hostname. `certutil -v -dump suspect.cer` prints the same bytes if you'd rather not use PowerShell.
 
 ![PowerShell output for a good and a broken certificate](/assets/img/posts/invisible-newline-in-certificate-san-bytes.png){: w="750" }
 _Both lab certificates side by side. The broken one is one byte longer and ends in `0a`._
@@ -135,23 +135,23 @@ The screenshot also shows the only visual hint I found. `Format($false)` on the 
 
 ### Fix the request, not the server
 
-The certificate authority signed what it received, so the fault sits in the request. A trailing line feed typically comes from a copy and paste, from a value read from a text file or command output that kept its line break, or from a script variable that was never trimmed. In my case it was most likely a copy and paste, but I did not verify that.
+The certificate authority signed what it received, so the fault sits in the request. A trailing line feed typically comes from a copy and paste, from a value read from a text file or command output that kept its line break, or from a script variable that was never trimmed. In my case the request was made with the Certificates MMC snap-in (Request New Certificate) and the SAN was pasted into the wizard, so the line feed must have come along with the paste.
 
 1. Roll back to the previous certificate while it is still valid, and rebind it everywhere the new one was bound
-2. Check the CSR before submitting it, and check the bytes there too. `openssl req -in request.csr -noout -text` hides the line feed the same way the certificate viewer does and prints only an empty line after the name. `openssl asn1parse -in request.csr` prints the SAN as a hex dump, which must not end in `0A`
-3. Reissue, check the issued certificate with the script above, then roll it out
+2. Request the certificate again with a clean SAN. Type the name, or test the clipboard before pasting (see below)
+3. Check the issued certificate with the script above before binding it anywhere
 4. Ask the CA admin to revoke the faulty certificate
 
-A cheap guard is to validate every name before it goes into the request:
+The MMC wizard sends the request straight to the CA, so there is no CSR file to inspect first. If your workflow does produce a CSR file, check its bytes too. `openssl req -in request.csr -noout -text` hides the line feed the same way the certificate viewer does and prints only an empty line after the name. `openssl asn1parse -in request.csr` prints the SAN as a hex dump, which must not end in `0A`.
+
+A cheap guard is to test the clipboard before pasting:
 
 ```powershell
-$names = 'web01.app.example.com', 'web02.app.example.com'
-foreach ($n in $names) {
-    if ($n -notmatch '\A[A-Za-z0-9.-]+\z') { throw "Invalid character in SAN name: '$n'" }
-}
+$name = Get-Clipboard -Raw
+if ($name -notmatch '\A[A-Za-z0-9.-]+\z') { throw 'The clipboard does not hold a clean DNS name' }
 ```
 
-The pattern ends in `\z` on purpose. In .NET, `$` also matches before a line feed at the end of the string, so the usual `^...$` pattern accepts exactly the name this post is about.
+The pattern ends in `\z` on purpose. In .NET, `$` also matches before a line feed at the end of the string, so the usual `^...$` pattern accepts exactly the name this post is about. `-Raw` matters as well. Without it PowerShell splits the clipboard into lines, and the line feed is gone before the test sees it. The same pattern works in a script for every name that goes into a request.
 
 ## Why it matters beyond the browser
 
@@ -174,9 +174,7 @@ NFuse is the name the XML protocol between StoreFront and the controllers still 
 
 I rolled back to the previous certificate. The raw bytes of the SAN proved the root cause, and the reissue with a clean SAN comes next.
 
-- Compare bytes, not pixels. "It looks right" is not a test
-- Check the SAN, not the CN. Chromium ignores the CN completely
-- Test with a second TLS stack such as `curl.exe` with Schannel. When two stacks report the same mismatch, the certificate is the suspect and not the browser
+Two things I keep from this. "It looks right" is not a test, so compare bytes, not pixels. And a second TLS stack is worth the extra command: once Edge and Schannel had reported the same mismatch, the certificate was the suspect and not the browser.
 
 ## Related
 
@@ -189,6 +187,7 @@ I rolled back to the previous certificate. The raw bytes of the SAN proved the r
 - [Eric Lawrence - Chrome deprecates Subject CN matching](https://textslashplain.com/2017/03/10/chrome-deprecates-subject-cn-matching/)
 - [Citrix CTX206063 - How Citrix XML Monitor works on NetScaler](https://support.citrix.com/external/article/206063/how-citrix-xml-monitor-works-on-netscale.html)
 - [Microsoft Learn - Anchors in .NET regular expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions)
+- [Microsoft Learn - Get-Clipboard](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-clipboard?view=powershell-5.1)
 
 ---
 
