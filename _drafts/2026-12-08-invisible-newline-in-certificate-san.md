@@ -4,17 +4,17 @@ date: 2026-12-08 09:00:00 +0200
 author: robert
 categories: ["Citrix", "Troubleshooting"]
 tags: ["certificates", "tls", "san", "storefront", "director", "secure-xml", "powershell"]
-description: "A new certificate for StoreFront, the Delivery Controllers, Web Studio and Director was rejected by the browser, curl and StoreFront although the SAN looked right. The SAN ended in a line feed, and a few lines of PowerShell prove it."
+description: "A new certificate for StoreFront, the Delivery Controllers, Web Studio and Director was rejected by the browser, curl and StoreFront although the SAN looked right. The SAN ended in an invisible newline, and a few lines of PowerShell prove it."
 image:
   path: /assets/img/posts/og-invisible-newline-in-certificate-san.png
-  alt: "Certificate SAN with an invisible trailing line feed"
+  alt: "Certificate SAN with an invisible trailing newline"
 ---
 
 The new certificate showed the right name, and the browser still rejected it for a name mismatch. Only the raw bytes of the SAN showed why.
 
 > **Quick answer**
 >
-> If a certificate with a correct-looking SAN is rejected with a name mismatch, look at the raw SAN bytes, not the text. A trailing `0a` means the certificate request carried a line feed, so no hostname can ever match. Reissue with a clean SAN.
+> If a certificate with a correct-looking SAN is rejected with a name mismatch, look at the raw SAN bytes, not the text. A trailing `0a` means the certificate request carried a newline, so no hostname can ever match. Reissue with a clean SAN.
 {: .prompt-tip }
 
 ## The Situation
@@ -25,7 +25,13 @@ The certificate on StoreFront and the Delivery Controllers was due for replaceme
 net::ERR_CERT_COMMON_NAME_INVALID
 ```
 
-`curl.exe` on Windows, which uses Schannel, failed as well:
+`curl.exe` on Windows uses Schannel and not the browser's TLS code, so I ran the same test with it:
+
+```powershell
+curl.exe -v https://web01.app.example.com/
+```
+
+It failed as well:
 
 ```plaintext
 schannel: SNI or certificate check failed: SEC_E_WRONG_PRINCIPAL (0x80090322) - The target principal name is incorrect.
@@ -46,20 +52,20 @@ I ruled out the usual suspects first:
 - **Missing SAN.** The classic cause, because Chromium has matched only the SAN and ignored the CN since Chrome 58. The SAN was there and showed the right name.
 - **A node still serving the old certificate.** Every IP behind the name presented the same new certificate.
 
-That left the certificate itself.
+That left the certificate itself, so I compared the old certificate with the new one.
 
 ## The Solution
 
 ### Why you can't see it
 
-Certificate viewers render the SAN as text. A trailing line feed renders as nothing, so the name with and without it looks identical in a single-line field. The screenshots come from two lab certificates I built to reproduce the problem, each with a single name: one clean, one with a trailing line feed.
+Certificate viewers render the SAN as text. A newline is the invisible character that ends a line of text. Its byte is `0a`, also called line feed or LF. At the end of a name it renders as nothing, so the name with and without it looks identical in a single-line field. The screenshots come from two lab certificates I built to reproduce the problem, each with a single name: one clean, one with a trailing newline.
 
 ![Windows certificate viewer showing the SAN of the broken certificate](/assets/img/posts/invisible-newline-in-certificate-san-viewer.png){: w="500" }
 _The Windows certificate viewer shows the SAN of the broken lab certificate. Nothing hints at the extra byte._
 
 ### Look at the bytes
 
-Export the certificate as DER (`.cer`) and read the raw SAN extension:
+Export the certificate as DER (`.cer`) and read the raw SAN extension. I wrote this script together with Claude and tested it against my lab certificates:
 
 ```powershell
 $c = New-Object Security.Cryptography.X509Certificates.X509Certificate2 'C:\temp\suspect.cer'
@@ -109,7 +115,7 @@ The bytes are a small DER structure:
 | `30 18` | A sequence (the list of names). `0x18` = 24 bytes follow |
 | `82 16` | One name of type dNSName (`82`). `0x16` = 22 characters follow |
 | `77 65 62 ... 6d` | The text `web01.app.example.com`, 21 characters |
-| `0a` | A line feed, the 22nd character |
+| `0a` | A newline (line feed), the 22nd character |
 
 In the correct certificate the same fields read `30 17`, `82 15` and no `0a`. A client compares hostname and certificate name label by label and ignores only case ([RFC 9525, section 6.3](https://datatracker.ietf.org/doc/html/rfc9525#section-6.3)), so a 22-character name can never equal a 21-character hostname. `certutil -v -dump suspect.cer` prints the same bytes without PowerShell.
 
@@ -120,7 +126,7 @@ The screenshot also shows the only visual hint I found: `Format($false)` prints 
 
 ### Fix the request, not the server
 
-The certificate authority signed what it received, so the fault sits in the request. Mine was made with the Certificates MMC snap-in (Request New Certificate) and the SAN was pasted into the wizard, so the line feed must have come along with the paste.
+The certificate authority signed what it received, so the fault sits in the request. Mine was made with the Certificates MMC snap-in (Request New Certificate) and the SAN was pasted into the wizard, so the newline must have come along with the paste.
 
 1. Roll back to the previous certificate while it is still valid, and rebind it everywhere the new one was bound
 2. Request the certificate again with a clean SAN. Type the name, or test the clipboard before pasting (see below)
@@ -139,7 +145,7 @@ function Test-ClipboardName {
 }
 ```
 
-Two details matter. `\z` instead of `$`, because in .NET `$` also matches before a final line feed and would accept exactly this name. And `-Raw`, because without it PowerShell splits the clipboard into lines and the line feed is gone before the test sees it.
+Two details matter. `\z` instead of `$`, because in .NET `$` also matches before a final newline and would accept exactly this name. And `-Raw`, because without it PowerShell splits the clipboard into lines and the newline is gone before the test sees it.
 
 ## Why it matters beyond the browser
 
@@ -156,7 +162,7 @@ NFuse is the XML protocol between StoreFront and the controllers, and `RemoteCer
 
 ## The Result
 
-I rolled back to the previous certificate. The raw bytes of the SAN proved the root cause, and the reissue with a clean SAN comes next.
+I rolled back to the previous certificate, and the raw bytes of the SAN proved the root cause. A few days later we reissued the certificate with a clean SAN, and this time it worked.
 
 What I keep from this: "it looks right" is not a test. Compare bytes, not pixels.
 
@@ -176,7 +182,7 @@ What I keep from this: "it looks right" is not a test. Compare bytes, not pixels
 
 <br>
 
-*Diagnosis verified against the environment described above in December 2026, the line feed reproduced with lab certificates. The reissue is still open.*
+*Verified against the environment described above in December 2026.*
 
 <br>
 
