@@ -1,7 +1,7 @@
 ---
 title: "Renewing your Citrix SSL certificate? Don't forget the Cloud Connectors"
 date: 2026-08-07 09:00:00 +0200
-last_modified_at: 2026-10-17 00:00:00 +0200
+last_modified_at: 2026-12-07 00:00:00 +0100
 author: robert
 categories: ["Citrix"]
 tags: ["citrix-cloud", "cloud-connector", "certificates", "ssl", "netsh", "storefront", "powershell"]
@@ -102,6 +102,7 @@ Three places, not two:
 ## Related
 
 - [HDX Connection Time, the Logon Phase You Should Be Checking](/posts/citrix-hdx-connection-time-rendezvous/) - the Cloud Connectors in their other role, the last fallback path for HDX traffic when Rendezvous fails
+- [Certificate looks perfect, still ERR_CERT_COMMON_NAME_INVALID: the invisible newline in the SAN](/posts/invisible-newline-in-certificate-san/) - the other way a renewal goes wrong: the new certificate itself, with a name that looks right and never matches
 
 ---
 
