@@ -1,6 +1,6 @@
 ---
 title: "Certificate looks perfect, still ERR_CERT_COMMON_NAME_INVALID: the invisible newline in the SAN"
-date: 2026-12-07 09:00:00 +0200
+date: 2026-12-08 09:00:00 +0200
 author: robert
 categories: ["Citrix", "Troubleshooting"]
 tags: ["certificates", "tls", "san", "storefront", "director", "secure-xml", "powershell"]
