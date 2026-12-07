@@ -28,7 +28,7 @@ net::ERR_CERT_COMMON_NAME_INVALID
 `curl.exe` on Windows uses Schannel and not the browser's TLS code, so I ran the same test with it:
 
 ```powershell
-curl.exe -v https://web01.app.example.com/
+curl.exe -v https://web01.app.example.com/ 2>&1 | Select-String 'TLS|SSL|schannel|subject|issuer|expire|start date|alt'
 ```
 
 It failed as well:
