@@ -129,7 +129,7 @@ The screenshot also shows the only visual hint I found: `Format($false)` prints 
 
 ### Fix the request, not the server
 
-The certificate authority signed what it received, so the fault sits in the request. Mine was made with the Certificates MMC snap-in (Request New Certificate) and the SAN was pasted into the wizard, so the newline must have come along with the paste.
+The certificate authority signed what it received, so the fault sits in the request. Mine was made with the Certificates MMC snap-in (Request New Certificate), and the SAN was pasted into the wizard. I don't know for certain how the newline got in. My best guess is that it came along with the paste: the stray byte is a lone `0a`, the line ending of Unix-style text, and not the `0d 0a` that Windows itself produces.
 
 1. Roll back to the previous certificate while it is still valid, and rebind it everywhere the new one was bound
 2. Request the certificate again with a clean SAN. Type the name, or test the clipboard before pasting (see below)
