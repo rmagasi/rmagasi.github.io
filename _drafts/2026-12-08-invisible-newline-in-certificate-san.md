@@ -34,7 +34,10 @@ curl.exe -v https://web01.app.example.com/ 2>&1 | Select-String 'TLS|SSL|schanne
 It failed as well:
 
 ```plaintext
+schannel: disabled automatic use of client certificate
 schannel: SNI or certificate check failed: SEC_E_WRONG_PRINCIPAL (0x80090322) - The target principal name is incorrect.
+curl: (60) schannel: SNI or certificate check failed: SEC_E_WRONG_PRINCIPAL (0x80090322) - The target principal name is incorrect.
+More details here: https://curl.se/docs/sslcerts.html
 ```
 
 Two different TLS stacks, same verdict: the name does not match. Yet everything I could see looked fine. I reached the server as `web01.app.example.com`, the SAN showed `DNS Name=web01.app.example.com`, and the certificate was valid, freshly issued and the one the server actually presented.
