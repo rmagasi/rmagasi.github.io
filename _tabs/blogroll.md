@@ -68,6 +68,6 @@ A collection of EUC and Citrix blogs I follow and recommend.
 
 **Thomas Kötzing** - [koetzingit.de](https://www.koetzingit.de/)
 
-**Thomas Poppelgaard** - [poppelgaard.com](https://www.poppelgaard.com/blog)
+**Thomas Poppelgaard** - [poppelgaard.com](https://www.poppelgaard.com/)
 
 **Trond Eirik Haavarstein** - [xenappblog.com](https://xenappblog.com/)

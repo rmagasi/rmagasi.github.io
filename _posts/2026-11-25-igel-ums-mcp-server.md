@@ -72,7 +72,7 @@ This is a community project. It is not affiliated with or endorsed by IGEL.
 ## Sources
 
 - [PSIGEL on the PowerShell Gallery](https://www.powershellgallery.com/packages/PSIGEL/)
-- [PSIGEL documentation](https://falkheiland.github.io/PSIGEL)
+- [PSIGEL on GitHub](https://github.com/falkheiland/PSIGEL)
 - [Citrix DaaS MCP Server Cloud](https://docs.citrix.com/us/en/citrix-daas/monitor/citrix-daas-mcp-cloud.html)
 - [Citrix DaaS MCP Server Local](https://docs.citrix.com/us/en/citrix-aidrien/citrix-daas-mcp-local.html)
 - [ControlUp MCP Server](https://support.controlup.com/mcp-server)
