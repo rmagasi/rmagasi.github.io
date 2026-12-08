@@ -67,6 +67,22 @@ A GPO linked to the **Citrix Workers OU** enables Offer Remote Assistance. All t
 
 The helper is the account that runs `msra.exe`, so the list has to hold the support engineers' user accounts, best as one AD group in `DOMAIN\GroupName` format. The Director server's computer account doesn't help here, the connection is made as the engineer who is logged on.
 
+The policy writes to `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services` on the worker:
+
+| GPO option | Registry value | Type | Data |
+|------------|----------------|------|------|
+| Configure Offer Remote Assistance | `fAllowUnsolicited` | REG_DWORD | `1` = enabled |
+| Permit remote control of this computer | `fAllowUnsolicitedFullControl` | REG_DWORD | `1` = remote control, `0` = view only |
+| Helpers | subkey `RAUnsolicit`, one value per entry | REG_SZ | name and data both `DOMAIN\GroupName` |
+
+To check a worker without opening the GPO report:
+
+```powershell
+$ts = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services'
+Get-ItemProperty $ts | Select-Object fAllowUnsolicited, fAllowUnsolicitedFullControl
+Get-ItemProperty "$ts\RAUnsolicit"
+```
+
 > With "Allow helpers to only view the computer" the connection works, but **Request control** stays greyed out in the Remote Assistance window.
 {: .prompt-info }
 
