@@ -73,7 +73,7 @@ The policy writes to `HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Servi
 |------------|----------------|------|------|
 | Configure Offer Remote Assistance | `fAllowUnsolicited` | REG_DWORD | `1` = enabled |
 | Permit remote control of this computer | `fAllowUnsolicitedFullControl` | REG_DWORD | `1` = remote control, `0` = view only |
-| Helpers | subkey `RAUnsolicit`, one value per entry | REG_SZ | name and data both `DOMAIN\GroupName` |
+| Helpers | `RAUnsolicit\DOMAIN\GroupName` (one value per helper) | REG_SZ | `DOMAIN\GroupName` |
 
 To check a worker without opening the GPO report:
 
