@@ -1,7 +1,7 @@
 ---
 title: "Citrix Session Shadowing - Post-Jan 2026 Fix"
 date: 2026-03-15 09:00:00 +0100
-last_modified_at: 2026-10-17 00:00:00 +0200
+last_modified_at: 2026-12-08 00:00:00 +0100
 author: robert
 categories: ["Citrix", "Troubleshooting"]
 tags: ["citrix", "director", "shadowing", "msra", "gpo", "firewall", "remote-assistance", "windows-update"]
@@ -55,15 +55,23 @@ Before shadowing, the support engineer needs to know which Citrix Worker the use
 
 ### 2. GPO - Enable Remote Assistance on Workers
 
-A GPO must be in place linked to the **Citrix Workers OU** to enable Windows Remote Assistance. Configure the following settings under:
+A GPO linked to the **Citrix Workers OU** enables Offer Remote Assistance. All three values below are part of one policy setting, not three separate ones:
 
-`Computer Configuration → Administrative Templates → System → Remote Assistance`
+`Computer Configuration → Administrative Templates → System → Remote Assistance → Configure Offer Remote Assistance`
 
-| Setting | Value |
-|---------|-------|
+| Option | Value |
+|--------|-------|
 | Configure Offer Remote Assistance | Enabled |
-| Permit remote control of this computer | Enabled |
-| Helpers | Add the Director server computer account or support group |
+| Permit remote control of this computer (drop-down) | Allow helpers to remotely control the computer |
+| Helpers (click **Show**) | `DOMAIN\<support group>` |
+
+The helper is the account that runs `msra.exe`, so the list has to hold the support engineers' user accounts, best as one AD group in `DOMAIN\GroupName` format. The Director server's computer account doesn't help here, the connection is made as the engineer who is logged on.
+
+> With "Allow helpers to only view the computer" the connection works, but **Request control** stays greyed out in the Remote Assistance window.
+{: .prompt-info }
+
+> To check the GPO landed, run `gpupdate /force` on a worker and open `lusrmgr.msc`. The support group shows up in the local **Offer Remote Assistance Helpers** group.
+{: .prompt-tip }
 
 ### 3. Firewall Rules
 
