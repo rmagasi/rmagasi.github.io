@@ -14,7 +14,7 @@ Which of your IGEL devices carry settings that somebody made on the device itsel
 
 In my lab the answer took one sentence. All three devices carry a keyboard layout of their own, Swiss German, left over from the setup assistant on first boot. On one of them a profile overrides it with German. Nobody had decided that.
 
-That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp).
+That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). You can download the installer from the [v0.1.0 release](https://github.com/rmagasi/igel-mcp/releases/tag/v0.1.0).
 
 ## What Changed Since November
 
@@ -76,6 +76,7 @@ This is a community project. It is not affiliated with or endorsed by IGEL.
 ## Sources
 
 - [igel-mcp on GitHub](https://github.com/rmagasi/igel-mcp)
+- [igel-mcp v0.1.0, release and downloads](https://github.com/rmagasi/igel-mcp/releases/tag/v0.1.0)
 - [IGEL KB, IGEL Management Interface](https://kb.igel.com/en/igel-management-interface/current/)
 - [Model Context Protocol](https://modelcontextprotocol.io)
 
