@@ -1,6 +1,6 @@
 ---
 title: "igel-mcp Is Out: Ask Your IGEL UMS Which Setting Really Applies"
-date: 2026-12-21 09:00:00 +0100
+date: 2026-12-15 22:00:00 +0100
 author: robert
 categories: ["IGEL", "AI"]
 tags: ["igel", "igel-ums", "mcp", "ai", "claude", "open-source", "igel-os-12"]

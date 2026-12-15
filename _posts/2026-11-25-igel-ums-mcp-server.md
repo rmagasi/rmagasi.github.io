@@ -1,6 +1,7 @@
 ---
 title: "MCP Server for IGEL? Coming Soon"
 date: 2026-11-25 06:00:00 +0100
+last_modified_at: 2026-12-15 00:00:00 +0100
 author: robert
 categories: ["IGEL", "AI"]
 tags: ["igel", "igel-ums", "mcp", "ai", "claude", "imi", "open-source"]
@@ -65,6 +66,7 @@ This is a community project. It is not affiliated with or endorsed by IGEL.
 
 ## Related
 
+- [igel-mcp Is Out: Ask Your IGEL UMS Which Setting Really Applies](/posts/igel-mcp-release/) - the release this post announced, with what changed on the way: it now reads the UMS database as well as the IMI.
 - [Building This Blog With Claude AI](/posts/building-this-blog-with-claude-ai/) - my first larger project with Claude as a pair programmer, the same way of working this server grows from.
 - [My Second Brain: Claude, Obsidian and Git](/posts/second-brain-architecture/) - how I already use Claude in my daily EUC work, the background for wanting it to reach the UMS too.
 - [USB Devices from IGEL OS into Citrix: Optimized First, Generic Last](/posts/igel-citrix-usb-redirection/) - the kind of IGEL question I would like to ask an assistant one day, with the device data at hand.
