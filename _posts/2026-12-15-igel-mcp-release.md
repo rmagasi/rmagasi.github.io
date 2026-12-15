@@ -16,6 +16,9 @@ In my lab the answer took one sentence. All three devices carry a keyboard layou
 
 That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). You can download the installer from the [v0.1.0 release](https://github.com/rmagasi/igel-mcp/releases/tag/v0.1.0).
 
+> **First release, not production ready.** This is the very first public version of igel-mcp, and I expect issues. Try it in a lab first, with a UMS you have a backup of. If something breaks or an answer looks wrong, please [open an issue on GitHub](https://github.com/rmagasi/igel-mcp/issues). That's how it gets fixed.
+{: .prompt-warning }
+
 ## What Changed Since November
 
 In November the plan was the IMI, the documented REST API of the UMS, and nothing else. The IMI can tell you that a profile is assigned to a device. It can't tell you what's in the profile, which of four competing profiles wins, or what the device does when no profile says anything. For that there's only one source, the UMS database.
@@ -65,8 +68,8 @@ Two things to know before you install it. The Windows files aren't signed yet, s
 
 This is a community project. It is not affiliated with or endorsed by IGEL.
 
-> Start in a lab, and with a UMS you have a backup of. It only reads, but that's my claim, and you should be able to check it before you believe it.
-{: .prompt-warning }
+> It only reads, but that's my claim, and you should be able to check it before you believe it.
+{: .prompt-info }
 
 ## Related
 
