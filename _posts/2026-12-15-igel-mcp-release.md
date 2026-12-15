@@ -37,6 +37,8 @@ Each answer names its source: the profile, the directory it's assigned to, or th
 
 There are 37 tools. The two that return the login history are off until you turn them on. Who signed in where and when is personal data, and with an AI app it leaves your network like every other answer.
 
+igel-mcp also brings a [skill for Claude](https://github.com/rmagasi/igel-mcp/tree/main/skills/igel-ums). It tells Claude which tool answers which question, how IGEL profiles take priority over each other, and how to read the data. The server hands the skill out over MCP itself, and for the apps that don't read it from there yet, a copy is in the repo.
+
 ## Read-Only Has to Hold Without Trusting the AI
 
 "The assistant only reads" is a sentence I wouldn't accept from anyone else's tool without asking how.
