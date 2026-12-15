@@ -27,11 +27,25 @@ So igel-mcp now reads both. The database gives the detail, the IMI gives live ch
 
 ## What You Can Ask Now
 
+For me the most useful one is the question from the top of this post: which devices carry settings made on the device itself instead of in a profile? Somebody changes a value in the local Setup, or the setup assistant leaves one behind, and from then on that device behaves a little differently from the rest. In the UMS that's very hard to find out. You'd have to open device after device and compare. With igel-mcp it's one question for the whole fleet, and every hit says whether the device's own value is active or overridden by a profile.
+
+The other examples from the README:
+
+- How many devices are online, and which IGEL OS versions run in the fleet?
 - Which keyboard layout applies on this device, and where does it come from?
-- Why do these two devices behave differently?
-- Which devices have settings of their own that no profile knows about?
-- What would a change to this profile touch, and which profiles reach nothing at all?
+- Which profile sets the wallpaper, and where is the time zone configured?
+- What differs between these two profiles, and why do these two devices behave differently?
+- What is left lying around: unused profiles, empty directories, devices no profile reaches?
+- Which profiles reach the most devices, and what would a change to this profile touch?
 - Is the fleet on one version, and which devices are behind?
+- Which licenses expire in the next 30 days?
+- Which apps failed to install, and on which devices?
+- Is this device reachable right now?
+- Who logged in on this device last week?
+- How many devices are in this directory, including all subdirectories?
+- Document this UMS: directories, profiles, assignments, views.
+
+That's a start, not the limit. You can ask much more. Combine questions, follow up on an answer, and challenge it. If it gets something wrong, I want to know.
 
 Each answer names its source: the profile, the directory it's assigned to, or the device itself. Settings come with the place where you find them in the Setup, such as "User Interface > Input > Keyboard".
 
