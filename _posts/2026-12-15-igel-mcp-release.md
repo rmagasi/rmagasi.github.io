@@ -73,7 +73,7 @@ Cleaner, tested on a much larger fleet, easy to install. Two of three.
 
 I don't have a large fleet. I tested against 20,000 generated devices, and the reports answered in about a second. Generated data isn't a real fleet. It has no ten-year-old profiles and no devices that last called home in 2023. If you run igel-mcp against a real UMS with a few thousand devices, I'd like to hear what it does.
 
-Two things to know before you install it. The Windows files aren't signed yet, so Windows shows "Unknown publisher". A signed release follows, until then the checksums are in the release. And my lab SQL Server is version 2025, which IGEL doesn't list for UMS 12.15.
+Two things to know before you install it. The Windows files aren't signed, so Windows shows "Unknown publisher". Free code signing for open source needs a project with a public track record, and igel-mcp is a day old. Until that changes, check your download against the checksums in the release. And my lab SQL Server is version 2025, which IGEL doesn't list for UMS 12.15.
 
 **Tested with**
 
