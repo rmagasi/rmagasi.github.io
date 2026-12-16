@@ -14,7 +14,7 @@ Which of your IGEL devices carry settings that somebody made on the device itsel
 
 In my lab the answer took one sentence. All three devices carry a keyboard layout of their own, Swiss German, left over from the setup assistant on first boot. On one of them a profile overrides it with German. Nobody had decided that.
 
-That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). You can download the installer from the [v0.1.0 release](https://github.com/rmagasi/igel-mcp/releases/tag/v0.1.0).
+That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). You can download the installer from the [releases page](https://github.com/rmagasi/igel-mcp/releases).
 
 > **First release, not production ready.** This is the very first public version of igel-mcp, and I expect issues. Try it in a lab first, with a UMS you have a backup of. If something breaks or an answer looks wrong, please [open an issue on GitHub](https://github.com/rmagasi/igel-mcp/issues). That's how it gets fixed.
 {: .prompt-warning }
@@ -95,7 +95,7 @@ This is a community project. It is not affiliated with or endorsed by IGEL.
 ## Sources
 
 - [igel-mcp on GitHub](https://github.com/rmagasi/igel-mcp)
-- [igel-mcp v0.1.0, release and downloads](https://github.com/rmagasi/igel-mcp/releases/tag/v0.1.0)
+- [igel-mcp releases and downloads](https://github.com/rmagasi/igel-mcp/releases)
 - [IGEL KB, IGEL Management Interface](https://kb.igel.com/en/igel-management-interface/current/)
 - [Model Context Protocol](https://modelcontextprotocol.io)
 
