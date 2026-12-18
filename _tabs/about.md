@@ -1,31 +1,37 @@
 ---
-title: "About - Senior VDI and EUC Consultant"
+title: "About - Senior EUC and Workplace Consultant"
 icon: fas fa-info-circle
 order: 4
-description: "Robert Magasi is a Senior VDI and EUC Consultant in Wetzikon, Switzerland, with 15 years in Citrix, AVD, NetScaler, FSLogix, and platform engineering."
+description: "Robert Magasi is a Senior EUC and Workplace Consultant in Wetzikon, Switzerland, with 15+ years in EUC: Citrix, AVD, IGEL, Intune and Microsoft 365."
 ---
 
 <div class="about-author-card">
   <img src="/assets/img/avatar.jpg" alt="Robert Magasi">
   <div>
     <span class="about-author-name">Robert Magasi</span><br>
-    Senior VDI & EUC Consultant · Technical Lead · Wetzikon, Switzerland<br>
+    Senior EUC & Workplace Consultant · Technical Lead · Wetzikon, Switzerland<br>
     <a href="https://www.linkedin.com/in/robertmagasi/">linkedin.com/in/robertmagasi</a>
   </div>
 </div>
 
-Hi, I'm **Robert Magasi** - a Senior VDI & EUC Consultant and Technical Lead based in Wetzikon, Switzerland, with 15 years of hands-on experience designing and implementing enterprise virtual desktop environments. Currently at **Aveniq**, working across greenfield deployments, cloud migrations, and complex infrastructure optimisations.
+Hi, I'm **Robert Magasi** - a Senior EUC & Workplace Consultant and Technical Lead based in Wetzikon, Switzerland, with 15+ years of hands-on experience designing, migrating and repairing enterprise virtual desktop and endpoint environments. Currently at **Aveniq**, working across greenfield deployments, cloud migrations, and complex infrastructure optimisations.
 
 ## What I do
 
-I help organisations across the **DACH region** build reliable, scalable, and secure EUC infrastructure - from architecture and design through to delivery and long-term optimisation.
+I help organisations across the **DACH region** build reliable, scalable, and secure EUC infrastructure - from architecture and design through to delivery and long-term optimisation. The goal is always the same: people sign in fast and work without interruptions, whether the desktop runs in a datacenter, in Azure or on the device in front of them.
 
 My core stack includes:
 - **Citrix**: CVAD/DaaS, NetScaler/ADC, StoreFront, PVS, MCS, FAS, WEM, UPM, XenServer, Unicon
 - **Azure Virtual Desktop**, Windows 365, and Nerdio Manager
 - **VMware / Omnissa Horizon** and Parallels RAS
-- **IGEL OS/UMS** and FSLogix
-- Active Directory, Azure / Entra ID, Microsoft Intune, SCCM, PowerShell automation
+- **Endpoints**: IGEL OS 12 and UMS, Windows clients managed with Microsoft Intune and Microsoft Configuration Manager (SCCM)
+- **Microsoft 365**: Microsoft 365 Apps, Teams and OneDrive on virtual desktops and managed clients
+- **Identity, policies and profiles**: Active Directory, Group Policy (GPO), Entra ID, MFA and Conditional Access, FSLogix
+- **Automation and troubleshooting**: PowerShell, and the cases that survive first and second level
+
+## Open source
+
+I built [igel-mcp](https://igel-mcp.com), an open-source MCP server for the IGEL UMS. It lets an AI assistant answer questions like "which setting really applies to this device, and where does it come from". It only reads, it changes nothing in the UMS.
 
 ## Certifications
 
@@ -37,7 +43,7 @@ My core stack includes:
 
 ## Background
 
-I've been in the EUC space since 2010, working across Switzerland, Germany, Austria, and Hungary with a wide range of enterprise clients - from mid-size companies to large multinationals. Before Aveniq I spent two years at Swisscom as Senior Consultant planning and realizeing VDI projects, six years at UMB AG managing 30+ customers and 4,000+ users, and before that at Bell Food Group, T-Systems, and IBM.
+I've been in the EUC space since 2011, working across Switzerland, Germany, Austria, and Hungary with a wide range of enterprise clients - from mid-size companies to large multinationals. Before Aveniq I spent two years at Swisscom as Senior Consultant planning and realising VDI projects, six years at UMB AG managing 30+ customers and 4,000+ users, and before that at Bell Food Group, T-Systems, and IBM.
 
 I'm multilingual - **German** (native), **English** (professional), **Hungarian** (native), and elementary **Russian** - which helps when working across the DACH region and beyond.
 
