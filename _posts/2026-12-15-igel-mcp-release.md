@@ -1,7 +1,7 @@
 ---
 title: "igel-mcp Is Out: Ask Your IGEL UMS Which Setting Really Applies"
 date: 2026-12-15 22:00:00 +0100
-last_modified_at: 2026-12-16 00:00:00 +0100
+last_modified_at: 2026-12-18 00:00:00 +0100
 author: robert
 categories: ["IGEL", "AI"]
 tags: ["igel", "igel-ums", "mcp", "ai", "claude", "open-source", "igel-os-12"]
@@ -15,7 +15,7 @@ Which of your IGEL devices carry settings that somebody made on the device itsel
 
 In my lab the answer took one sentence. All three devices carry a keyboard layout of their own, Swiss German, left over from the setup assistant on first boot. On one of them a profile overrides it with German. Nobody had decided that.
 
-That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). You can download the installer from the [releases page](https://github.com/rmagasi/igel-mcp/releases).
+That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). Since 18 December the project also has a website, [igel-mcp.com](https://igel-mcp.com). You can download the installer from the [releases page](https://github.com/rmagasi/igel-mcp/releases).
 
 > **Update, 16 December:** version 0.1.1 fixes a bug in the setup wizard of 0.1.0 that could stop the workspace of Claude Desktop from starting. Use the newest release. If you ran the 0.1.0 wizard, the repair is in the [troubleshooting page](https://github.com/rmagasi/igel-mcp/blob/main/docs/troubleshooting.md#claude-desktops-workspace-no-longer-starts-after-igel-mcp-010).
 {: .prompt-danger }
@@ -98,6 +98,7 @@ This is a community project. It is not affiliated with or endorsed by IGEL.
 
 ## Sources
 
+- [igel-mcp website](https://igel-mcp.com)
 - [igel-mcp on GitHub](https://github.com/rmagasi/igel-mcp)
 - [igel-mcp releases and downloads](https://github.com/rmagasi/igel-mcp/releases)
 - [IGEL KB, IGEL Management Interface](https://kb.igel.com/en/igel-management-interface/current/)
