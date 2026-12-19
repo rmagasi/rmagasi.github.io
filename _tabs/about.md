@@ -43,7 +43,7 @@ I built [igel-mcp](https://igel-mcp.com), an open-source MCP server for the IGEL
 
 ## Background
 
-I've been in the EUC space since 2011, working across Switzerland, Germany, Austria, and Hungary with a wide range of enterprise clients - from mid-size companies to large multinationals. Before Aveniq I spent two years at Swisscom as Senior Consultant planning and realising VDI projects, six years at UMB AG managing 30+ customers and 4,000+ users, and before that at Bell Food Group, T-Systems, and IBM.
+I've been in the EUC space since 2011, working across Switzerland, Germany, Austria, and Hungary with a wide range of enterprise clients - from mid-size companies to large multinationals. Before Aveniq I spent two years at Swisscom as Senior VDI & EUC Consultant and Technical Lead, planning and realising VDI projects, six years at UMB AG managing 30+ customers and 4,000+ users, and before that at Bell Food Group, T-Systems, and IBM.
 
 I'm multilingual - **German** (native), **English** (professional), **Hungarian** (native), and elementary **Russian** - which helps when working across the DACH region and beyond.
 
