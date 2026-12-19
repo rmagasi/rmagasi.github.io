@@ -35,11 +35,11 @@ I built [igel-mcp](https://igel-mcp.com), an open-source MCP server for the IGEL
 
 ## Certifications
 
-**Citrix** - 15 certifications including CCP-V, CCEA, CCA-N, CCA-V, CC-VAD-CC, and CC-VAD-MA
+**Citrix** - certified since 2012: CCEE, CCP-V, CCAA, CCA-N, CCA-V, CC-VAD-CC and CC-VAD-MA
 
-**Microsoft** - Azure Virtual Desktop Specialty
+**Microsoft** - Azure Virtual Desktop Specialty (AZ-140)
 
-**IGEL** - Certified Architect (highest level), Certified Professional & Engineer for COSMOS
+**IGEL** - Certified Architect (highest level), Certified Engineer and Certified Professional for COSMOS
 
 ## Background
 
