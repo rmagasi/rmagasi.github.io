@@ -32,8 +32,6 @@ A collection of EUC and Citrix blogs I follow and recommend.
 
 **Jason Samuel** - [jasonsamuel.com](https://jasonsamuel.com/)
 
-**Johan van Amersfoort** - [vhojan.nl](https://vhojan.nl/)
-
 **Johannes Norz** - [norz.at/blog](https://norz.at/blog)
 
 **Julian Jakob** - [julianjakob.com](https://www.julianjakob.com/)
