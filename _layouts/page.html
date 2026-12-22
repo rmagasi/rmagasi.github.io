@@ -5,7 +5,9 @@ layout: default
   <div class="wrap shell">
     <main id="main" class="sheet">
       <article>
-        <h1>{{ page.title }}</h1>
+        {% comment %} page.title is the long title for search engines, the heading is the short menu label. {% endcomment %}
+        {% assign key = page.url | remove: '/' %}
+        <h1>{{ page.heading | default: site.data.locales.en.tabs[key] | default: page.title }}</h1>
         <div class="content">{% include refactor-content.html content=content lang='en' %}</div>
       </article>
     </main>
