@@ -23,7 +23,7 @@
   menu.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* Home: topic filter and "Show all" */
+  /* Home: category filter and "Show all" */
   var list = $('#post-list');
   if (list) {
     var showAll = $('#show-all'), items = $$('article', list), group = $('.filters');

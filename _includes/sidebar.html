@@ -7,7 +7,7 @@
   </section>
   {% endunless %}
   <section class="box topics">
-    <h2>Topics</h2>
+    <h2>Categories</h2>
     {% assign topics = '' | split: '' %}
     {% for c in site.categories %}{% capture n %}{{ c[1].size | plus: 1000 }}|{{ c[0] }}{% endcapture %}{% assign topics = topics | push: n %}{% endfor %}
     {% assign topics = topics | sort | reverse %}

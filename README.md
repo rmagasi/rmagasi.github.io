@@ -57,7 +57,7 @@ redirects/       Old URLs that forward to the current ones
 ## Key conventions
 
 - **Author** is always `robert` (see `_data/authors.yml`)
-- **Categories** are title-cased, the first one is the topic shown as a badge and as a filter. **Tags** are lowercase-hyphenated
+- **Categories** are title-cased, the first one is shown as a badge and as a filter. **Tags** are lowercase-hyphenated
 - **OG images** are 1200x630 (generated at 2x)
 - **Colours** are variables at the top of `site.css`. A new colour goes into both blocks, light and dark
 - **HTML inside a post** comes from `_includes/refactor-content.html`. The editor's site preview rebuilds the same HTML in the browser and fills the hooks listed at the top of `_layouts/post.html`. Change both sides together
