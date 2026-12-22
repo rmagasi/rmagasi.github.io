@@ -1,177 +1,51 @@
 ---
 layout: default
-panel_includes:
-  - toc
-tail_includes:
-  - comment
-  - related-posts
-  - post-nav
 ---
-
-{% include lang.html %}
-
-{% include toc-status.html %}
-
-<article class="px-1" data-toc="{{ enable_toc }}">
-  <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
-    {% endif %}
-
-    <div class="post-meta text-muted">
-      <!-- published date -->
-      <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
-      </span>
-
-      <!-- lastmod date -->
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
+{% comment %}
+  The post editor (editor/index.html, site preview) loads a live post page and fills it with the
+  draft. It finds its places by these hooks, keep them or change both sides:
+  article[data-toc], header h1, header .post-meta (first span with time, .d-flex row, .readtime em),
+  .content, .post-tail-wrapper, .share-icons, #tail-wrapper, #giscus-container, #related-posts,
+  nav.post-navigation, #toc-wrapper, #side-tags, .crumbs, #mode-toggle.
+{% endcomment %}
+<div class="dots">
+  <div class="wrap shell post">
+    <aside class="side post-side">
+      {% if site.toc and page.toc and content contains '<h2' %}
+      <details id="toc-wrapper" open><summary>On this page</summary><nav id="toc" aria-label="On this page"></nav></details>
       {% endif %}
-
-      {% if page.image %}
-        {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-        {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
-        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
-        {% if page.image.lqip %}
-          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-        {% endif %}
-
-        <div class="mt-3 mb-3">
-          <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip }}>
-          {%- if page.image.alt -%}
-            <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-          {%- endif -%}
-        </div>
+      {% if page.tags.size > 0 %}
+      <div class="side-tags"><p>Tags</p><div id="side-tags">{% for tag in page.tags %}<a class="post-tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a> {% endfor %}</div></div>
       {% endif %}
-
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
+    </aside>
+    <main id="main" class="sheet">
+      <article data-toc="{{ page.toc }}">
+        <header>
+          <p class="crumbs"><a href="/">Home</a>{% for c in page.categories %} <a{% if forloop.first %} class="pill"{% endif %} href="/categories/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</p>
+          <h1>{{ page.title | replace: '_', '_<wbr>' }}</h1>
+          <div class="post-meta">
+            <span>Posted {% include datetime.html date=page.date lang='en' %}</span>
+            {% if page.last_modified_at and page.last_modified_at != page.date %}<span>Updated {% include datetime.html date=page.last_modified_at lang='en' %}</span>{% endif %}
+            {% if page.image %}<div class="mt-3 mb-3"><a href="{{ page.image.path | default: page.image }}" class="popup img-link preview-img"><img src="{{ page.image.path | default: page.image }}" alt="{{ page.image.alt | default: page.title | escape }}" width="1200" height="630"></a>{% if page.image.alt %}<figcaption>{{ page.image.alt }}</figcaption>{% endif %}</div>{% endif %}
+            <div class="d-flex"><img class="avatar" src="/assets/img/avatar.jpg" alt="" width="40" height="40"><strong>{{ site.data.authors[page.author].name | default: site.social.name }}</strong>{% include read-time.html content=content prompt=true lang='en' %}</div>
+          </div>
+        </header>
+        <div class="content">{% include refactor-content.html content=content lang='en' %}</div>
+        <div class="post-tail-wrapper">
+          <div class="post-tags">{% for tag in page.tags %}<a class="post-tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a> {% endfor %}</div>
+          <div class="post-tail-bottom">
+            <p>This post is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> by the author.</p>
+            <p class="share-icons">Share:
+              {% capture t %}{{ page.title }} - {{ site.title }}{% endcapture %}{% assign t = t | url_encode %}{% assign u = page.url | absolute_url | url_encode %}
+              {% for s in site.data.share.platforms %}<a href="{{ s.link | replace: 'TITLE', t | replace: 'URL', u | escape }}" target="_blank" rel="noopener">{{ s.type }}</a> {% endfor %}<button type="button" id="copy-link">Copy link</button></p>
+          </div>
         </div>
+      </article>
+      <div id="tail-wrapper">
+        {% if page.comments %}{% include comments/giscus.html %}{% endif %}
+        {% include related-posts.html lang='en' %}
+        {% include post-nav.html lang='en' %}
       </div>
-    </div>
-  </header>
-
-  {% if enable_toc %}
-    <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
-      <span class="label text-truncate">{{ page.title }}</span>
-      <button type="button" class="toc-trigger btn me-1">
-        <i class="fa-solid fa-list-ul fa-fw"></i>
-      </button>
-    </div>
-
-    <button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm">
-      <span class="label ps-2 pe-1">{{- site.data.locales[lang].panel.toc -}}</span>
-      <i class="fa-solid fa-angle-right fa-fw"></i>
-    </button>
-
-    <dialog id="toc-popup" class="p-0">
-      <div class="header d-flex flex-row align-items-center justify-content-between">
-        <div class="label text-truncate py-2 ms-4">{{- page.title -}}</div>
-        <button id="toc-popup-close" type="button" class="btn mx-1 my-1 opacity-75">
-          <i class="fas fa-close"></i>
-        </button>
-      </div>
-      <div id="toc-popup-content" class="px-4 py-3 pb-4"></div>
-    </dialog>
-  {% endif %}
-
-  <div class="content">
-    {{ content }}
+    </main>
   </div>
-
-  <div class="post-tail-wrapper text-muted">
-    <!-- categories -->
-    {% if page.categories.size > 0 %}
-      <div class="post-meta mb-3">
-        <i class="far fa-folder-open fa-fw me-1"></i>
-        {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
-          {%- unless forloop.last -%},{%- endunless -%}
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    <!-- tags -->
-    {% if page.tags.size > 0 %}
-      <div class="post-tags">
-        <i class="fa fa-tags fa-fw me-1"></i>
-        {% for tag in page.tags %}
-          <a
-            href="{{ site.baseurl }}/tags/{{ tag | slugify | url_encode }}/"
-            class="post-tag no-text-decoration"
-          >
-            {{- tag -}}
-          </a>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    <div
-      class="
-        post-tail-bottom
-        d-flex justify-content-between align-items-center mt-5 pb-2
-      "
-    >
-      <div class="license-wrapper">
-        {% if site.data.locales[lang].copyright.license.template %}
-          {% capture _replacement %}
-        <a href="{{ site.data.locales[lang].copyright.license.link }}">
-          {{ site.data.locales[lang].copyright.license.name }}
-        </a>
-        {% endcapture %}
-
-          {{ site.data.locales[lang].copyright.license.template | replace: ':LICENSE_NAME', _replacement }}
-        {% endif %}
-      </div>
-
-      {% include post-sharing.html lang=lang %}
-    </div>
-    <!-- .post-tail-bottom -->
-  </div>
-  <!-- div.post-tail-wrapper -->
-</article>
+</div>

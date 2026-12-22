@@ -1,114 +1,16 @@
 {% comment %}
-  Local override of Chirpy v7.4.1 head.html. Full byte-mirror of
-  upstream with three logical deviations, all driven by Bing SEO.
-
-  1. Title block. Upstream skips page.title on the home layout, which
-     pinned the homepage title to site.title and Bing flagged as too
-     short. This file rebuilds the title block with four branches,
-     home and tab pages use page.title with site.title appended,
-     category pages use the pattern, category-name dash EUC Insights
-     posts pipe site.title, tag pages use the pattern, Posts tagged
-     tag-name dash EUC Insights pipe site.title, fallback for missing
-     page.title uses just site.title. All four output between 35 and
-     65 characters with a real category or tag name plugged in.
-
-  2. seo_tags replacement before output. Upstream lets jekyll-seo-tag
-     render its meta description, og:description, and twitter
-     description from page.description with site.description as
-     fallback. Auto-generated category and tag archive pages have no
-     page.description, so they all collapsed onto the same site
-     fallback and Bing flagged duplicate descriptions across many
-     pages. This file injects a per-page custom description for
-     category and tag layouts by capturing the desired string and
-     running it through a Liquid replace on the seo_tags variable
-     before output. Every archive page now has a unique description
-     embedding its own category or tag name.
-
-  3. Robots meta injection for tag archive pages. Most posts have
-     uniquely used tags, which generates many tag archive pages with
-     just one or two post links and almost no body text. Bing flagged
-     this as insufficient content. A noindex robots meta is injected
-     for tag layout pages so search engines skip the archives but
-     still follow the post links. Category archives stay indexed
-     because they hold more posts per page.
-
-  jekyll-seo-tag's title output is also suppressed by upstream via
-  the title-equals-false argument to the seo tag, so this title
-  block is the only one Bing sees.
-
-  Keep this file byte-synced with upstream on every Chirpy upgrade.
-  Only the title block and the seo_tags replacement block should
-  differ. Source URL,
-  github.com/cotes2020/jekyll-theme-chirpy blob v7.4.1 _includes head.html
-
-  CLAUDE.md warns against creating head.html because a partial
-  override breaks the whole head section. This file is the full
-  mirror form with targeted behavioural changes, which is the only
-  safe head override pattern.
+  Page head. Three things here exist for search engines, keep them:
+  1. Title patterns: home, tabs and posts use page.title, category and tag archives get their own
+     pattern, always with the site title at the end.
+  2. Category and tag archives get their own meta description, otherwise all of them fall back to
+     the same site description.
+  3. Tag archives are noindex, follow (most hold one or two posts). Category archives stay indexed.
 {% endcomment %}
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta
-    name="viewport"
-    content="width=device-width, user-scalable=no initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-  >
-
-  {%- capture seo_tags -%}
-    {% seo title=false %}
-  {%- endcapture -%}
-
-  <!-- Setup Open Graph image -->
-
-  {% if page.image %}
-    {% assign src = page.image.path | default: page.image %}
-
-    {% unless src contains '://' %}
-      {%- capture img_url -%}
-        {% include media-url.html src=src subpath=page.media_subpath absolute=true %}
-      {%- endcapture -%}
-
-      {%- capture old_url -%}{{ src | absolute_url }}{%- endcapture -%}
-      {%- capture new_url -%}{{ img_url }}{%- endcapture -%}
-
-      {% assign seo_tags = seo_tags | replace: old_url, new_url %}
-    {% endunless %}
-
-  {% elsif site.social_preview_image %}
-    {%- capture img_url -%}
-      {% include media-url.html src=site.social_preview_image absolute=true %}
-    {%- endcapture -%}
-
-    {%- capture og_image -%}
-      <meta property="og:image" content="{{ img_url }}" />
-    {%- endcapture -%}
-
-    {%- capture twitter_image -%}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta property="twitter:image" content="{{ img_url }}" />
-    {%- endcapture -%}
-
-    {% assign old_meta_clip = '<meta name="twitter:card" content="summary" />' %}
-    {% assign new_meta_clip = og_image | append: twitter_image %}
-    {% assign seo_tags = seo_tags | replace: old_meta_clip, new_meta_clip %}
-  {% endif %}
-
-  {%- if page.layout == 'category' -%}
-    {%- capture custom_desc -%}Browse EUC Insights posts in the {{ page.title }} category. Real-world Citrix, AVD, NetScaler, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
-    {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
-  {%- elsif page.layout == 'tag' -%}
-    {%- capture custom_desc -%}EUC Insights posts tagged {{ page.title }}. Real-world Citrix, AVD, NetScaler, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
-    {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
-  {%- endif -%}
-
-  {{ seo_tags }}
-
-  {%- if page.layout == 'tag' -%}
-    <meta name="robots" content="noindex, follow">
-  {%- endif -%}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0056b2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#262933">
 
   <title>
     {%- if page.layout == 'category' -%}
@@ -116,76 +18,52 @@
     {%- elsif page.layout == 'tag' -%}
       Posts tagged {{ page.title }} - EUC Insights | {{ site.title }}
     {%- elsif page.title and page.title != site.title -%}
-      {{ page.title | append: ' | ' }}{{ site.title }}
+      {{ page.title | escape }} | {{ site.title }}
     {%- else -%}
       {{ site.title }}
     {%- endif -%}
   </title>
 
-  {% include_cached favicons.html %}
+  {%- capture seo_tags -%}{% seo title=false %}{%- endcapture -%}
+  {%- unless page.image -%}
+    {%- capture img_url -%}{{ site.social_preview_image | absolute_url }}{%- endcapture -%}
+    {%- capture og -%}<meta property="og:image" content="{{ img_url }}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="{{ img_url }}" />{%- endcapture -%}
+    {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', og -%}
+  {%- endunless -%}
+  {%- if page.layout == 'category' -%}
+    {%- capture custom_desc -%}Browse EUC Insights posts in the {{ page.title }} category. Real-world Citrix, IGEL, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
+    {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
+  {%- elsif page.layout == 'tag' -%}
+    {%- capture custom_desc -%}EUC Insights posts tagged {{ page.title }}. Real-world Citrix, IGEL, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
+    {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
+  {%- endif %}
+  {{ seo_tags }}
+  {% if page.layout == 'tag' %}<meta name="robots" content="noindex, follow">{% endif %}
 
-  <!-- Resource Hints -->
-  {% unless site.assets.self_host.enabled %}
-    {% for hint in site.data.origin.cors.resource_hints %}
-      {% for link in hint.links %}
-        <link rel="{{ link.rel }}" href="{{ hint.url }}" {{ link.opts | join: ' ' }}>
-      {% endfor %}
-    {% endfor %}
-  {% endunless %}
+  <link rel="alternate" type="application/atom+xml" title="EUC Insights" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" type="image/png" href="/assets/img/favicons/favicon-96x96.png?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg?v=2">
+  <link rel="shortcut icon" href="/assets/img/favicons/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png?v=2">
+  <link rel="manifest" href="/assets/img/favicons/site.webmanifest">
 
-  <!-- Bootstrap -->
-  {% unless jekyll.environment == 'production' %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  {% endunless %}
+  {% comment %} Runs before the first paint. An attribute that is already set wins, the post editor's preview relies on that. {% endcomment %}
+  <script>(function(d){d.classList.add('js');if(d.hasAttribute('data-mode'))return;var m;try{m=localStorage.getItem('theme')}catch(e){}if(m!=='dark'&&m!=='light')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-mode',m)})(document.documentElement)</script>
 
-  <!-- Theme style -->
-  <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}">
+  {% assign v = site.time | date: '%s' %}
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ v }}">
+  {% if page.layout == 'post' or page.layout == 'page' %}<link rel="stylesheet" href="/assets/css/code.css?v={{ v }}">{% endif %}
 
-  <!-- Web Font -->
-  <link rel="stylesheet" href="{{ site.data.origin[type].webfonts | relative_url }}">
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="{{ site.data.origin[type].fontawesome.css | relative_url }}">
-
-  <!-- 3rd-party Dependencies -->
-
-  {% if site.toc and page.toc %}
-    <link rel="stylesheet" href="{{ site.data.origin[type].toc.css | relative_url }}">
+  {% comment %} highlight.js (125 KB) only colours PowerShell, so only pages with a PowerShell block load it. {% endcomment %}
+  {% if content contains 'language-powershell' %}
+  <script src="/assets/highlightjs/11.9.0/highlight.min.js" defer></script>
+  <script src="/assets/highlightjs/11.9.0/languages/powershell.min.js" defer></script>
   {% endif %}
-
-  {% if page.layout == 'post' or page.layout == 'page' or page.layout == 'home' %}
-    <link rel="stylesheet" href="{{ site.data.origin[type]['lazy-polyfill'].css | relative_url }}">
+  <script src="/assets/js/site.js?v={{ v }}" defer></script>
+  {% if jekyll.environment == 'production' and site.analytics.goatcounter.id %}
+  <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://{{ site.analytics.goatcounter.id }}.goatcounter.com/count"></script>
   {% endif %}
-
-  {% if page.layout == 'page' or page.layout == 'post' %}
-    <!-- Image Popup -->
-    <link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}">
-  {% endif %}
-
-  <!-- Scripts -->
-
-  <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
-
-  {% include js-selector.html lang=lang %}
-
-  {% if jekyll.environment == 'production' %}
-    <!-- PWA -->
-    {% if site.pwa.enabled %}
-      <script
-        defer
-        src="{{ '/app.min.js' | relative_url }}?baseurl={{ site.baseurl | default: '' }}&register={{ site.pwa.cache.enabled }}"
-      ></script>
-    {% endif %}
-
-    <!-- Web Analytics -->
-    {% for analytics in site.analytics %}
-      {% capture str %}{{ analytics }}{% endcapture %}
-      {% assign platform = str | split: '{' | first %}
-      {% if site.analytics[platform].id and site.analytics[platform].id != empty %}
-        {% include analytics/{{ platform }}.html %}
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-
-  {% include metadata-hook.html %}
 </head>

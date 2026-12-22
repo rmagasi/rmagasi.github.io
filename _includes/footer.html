@@ -1,33 +1,18 @@
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="wrap">
     <p>© {{ 'now' | date: "%Y" }} Robert Magasi. All rights reserved.</p>
-    <p class="footer-meta">
-      Views expressed here are my own and do not represent my employer. &nbsp;·&nbsp;
-      <a href="/privacy-policy/">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="/disclaimer/">Disclaimer</a> &nbsp;·&nbsp;
-      <a href="/impressum/">Impressum</a> &nbsp;·&nbsp;
-      <a href="/feed.xml">RSS</a>
-    </p>
+    <p>Views expressed here are my own and do not represent my employer.</p>
+    <nav aria-label="Legal and links">
+      {% for t in site.data.nav.footer %}<a href="/{{ t }}/">{{ site.data.locales.en.tabs[t] }}</a>
+      {% endfor %}<a href="/feed.xml">RSS</a>
+      <a href="https://igel-mcp.com">igel-mcp.com</a>
+    </nav>
   </div>
 </footer>
-
-{%- comment -%}
-  Person entity schema. Added Aug 2026 to tie this domain to the existing
-  "Robert Magasi" entity Bing already knows from LinkedIn and GitHub.
-  Lives here rather than in head.html to keep that byte-mirror override clean.
-  JSON-LD in the body is valid and is parsed by both Bing and Google.
-
-  DO NOT wrap this in a page-conditional. Chirpy's _layouts/default.html calls
-  this file with the include_cached tag, not include. That renders the file once
-  and reuses the output sitewide, so any page-conditional here is evaluated
-  against whichever page builds first and the result is frozen for every page.
-  An earlier attempt scoped this to home plus /about/ and silently emitted
-  nothing anywhere. It is emitted unconditionally instead, which is safe because
-  every value below is static and absolute.
-
-  Also note: Liquid parses tags inside comment blocks, so never write literal
-  tag delimiters in here. It breaks the build.
-{%- endcomment -%}
+{% comment %}
+  Person schema, ties this domain to the "Robert Magasi" entity on LinkedIn and GitHub.
+  No worksFor on purpose, the footer disclaims the employer.
+{% endcomment %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +21,7 @@
   "url": "https://robertmagasi.com/",
   "image": "https://robertmagasi.com/assets/img/avatar.jpg",
   "jobTitle": "Senior EUC and Workplace Consultant",
-  "description": "Senior EUC and Workplace consultant writing about Citrix, Azure Virtual Desktop, NetScaler, and FSLogix.",
+  "description": "Senior EUC and Workplace consultant writing about Citrix, IGEL, FSLogix, and end-user computing.",
   "knowsAbout": [
     "Citrix Virtual Apps and Desktops",
     "Azure Virtual Desktop",

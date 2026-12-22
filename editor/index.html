@@ -2323,7 +2323,7 @@ const Kramdown = (() => {
       erl: 'Erlang', graphql: 'GraphQL', haskell: 'Haskell', hs: 'Haskell', javascript: 'JavaScript', js: 'JavaScript',
       make: 'Makefile', mf: 'Makefile', gnumake: 'Makefile', bsdmake: 'Makefile', md: 'Markdown', mkd: 'Markdown',
       m: 'Matlab', objective_c: 'Objective-C', objc: 'Objective-C', 'obj-c': 'Objective-C', obj_c: 'Objective-C',
-      objectivec: 'Objective-C', perl: 'Perl', pl: 'Perl', php: 'PHP', php3: 'PHP', php4: 'PHP', php5: 'PHP',
+      objectivec: 'Objective-C', perl: 'Perl', pl: 'Perl', powershell: 'PowerShell', ps1: 'PowerShell', php: 'PHP', php3: 'PHP', php4: 'PHP', php5: 'PHP',
       py: 'Python', rb: 'Ruby', rs: 'Rust', no_run: 'Rust', ignore: 'Rust', should_panic: 'Rust',
       bash: 'Shell', zsh: 'Shell', ksh: 'Shell', sh: 'Shell', st: 'Smalltalk', squeak: 'Smalltalk', tex: 'TeX',
       latex: 'LaTex', ts: 'TypeScript', typescript: 'TypeScript', vb: 'Visual Basic', visualbasic: 'Visual Basic',
@@ -2459,7 +2459,6 @@ const SitePreview = {
   DEVICES: { desktop: 1440, tablet: 834, mobile: 390, fit: 0 },
   MATHJAX: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js',
   MERMAID: 'npm/mermaid@11.12.0/dist/mermaid.min.js',
-  TOCBOT:  'npm/tocbot@4.36.4/dist/tocbot.min.js',
 
   enabled: true,
   device: 'desktop',
@@ -2688,7 +2687,7 @@ const SitePreview = {
       this.index = (async () => {
         const list = JSON.parse(await this.fetchText(this.SITE + '/assets/js/data/search.json', fresh));
         const summaries = {};
-        const pages = Math.max(1, Math.ceil(list.length / 10));
+        const pages = 1;   /* the home page lists every post */
         const htmls = await Promise.all(Array.from({ length: pages }, (_, i) =>
           this.fetchText(this.SITE + (i ? `/page${i + 1}/` : '/'), fresh).catch(() => '')));
         for (const h of htmls) {
@@ -3044,9 +3043,29 @@ const SitePreview = {
       });
     }
 
-    /* breadcrumb */
-    const crumbs = qa('#breadcrumb > span');
-    if (crumbs.length) crumbs[crumbs.length - 1].textContent = title;
+    /* categories above the title and tags in the left column */
+    const crumbs = q('.crumbs', article);
+    if (crumbs) {
+      qa('a:not(:first-child)', crumbs).forEach(e => e.remove());
+      page.categories.forEach((cat, i) => {
+        const a = doc.createElement('a');
+        a.href = `/categories/${encodeURIComponent(Liquid.slugify(cat))}/`;
+        a.textContent = cat;
+        if (i === 0) a.className = 'pill';
+        crumbs.append(' ', a);
+      });
+    }
+    const sideTags = q('#side-tags');
+    if (sideTags) {
+      sideTags.textContent = '';
+      page.tags.forEach(tag => {
+        const a = doc.createElement('a');
+        a.href = `/tags/${encodeURIComponent(Liquid.slugify(tag))}/`;
+        a.className = 'post-tag';
+        a.textContent = tag;
+        sideTags.append(a, ' ');
+      });
+    }
 
     /* related posts + older/newer navigation, computed like Chirpy does */
     if (idx) {
@@ -3080,7 +3099,7 @@ const SitePreview = {
     /* Since Nov 2026 the site serves its libraries itself and has no combined CDN script.
        Then a missing library goes in as its own deferred script, in front of the theme's
        page script (deferred scripts run in document order). */
-    const pageJs = q('script[defer][src*="/assets/js/dist/"]');
+    const pageJs = q('script[defer][src*="/assets/js/site.js"]');
     const addScript = (marker, src) => {
       if (q(`script[src*="${marker}"]`)) return;
       const el = doc.createElement('script');
@@ -3095,25 +3114,17 @@ const SitePreview = {
       el.setAttribute('href', href);
       doc.head.appendChild(el);
     };
-    if (enableToc && !addCombine(this.TOCBOT)) {
-      addCss('/tocbot/', '/assets/lib/tocbot/tocbot.min.css');
-      addScript('/tocbot/', '/assets/lib/tocbot/tocbot.min.js');
-    }
     if (page.mermaid && !addCombine(this.MERMAID)) addScript('/mermaid', 'https://cdn.jsdelivr.net/' + this.MERMAID);
     /* highlight.js: the live site loads it only on pages with a PowerShell block, so the
-       template may come without it. Its folder is read from the theme stylesheet link. */
+       template may come without it. Same version as in _includes/head.html of the site. */
     if (/language-powershell/.test(rendered.html)) {
-      const hl = q('link#hljs-light');
-      const m = hl && (hl.getAttribute('href') || '').match(/^(.*)\/styles\//);
-      if (m) {
-        addScript('/highlight.min.js', m[1] + '/highlight.min.js');
-        addScript('/languages/powershell.min.js', m[1] + '/languages/powershell.min.js');
-      }
+      addScript('/highlight.min.js', '/assets/highlightjs/11.9.0/highlight.min.js');
+      addScript('/languages/powershell.min.js', '/assets/highlightjs/11.9.0/languages/powershell.min.js');
     }
     if (page.math && !q('#MathJax-script')) {
       const cfg = doc.createElement('script'); cfg.src = '/assets/js/data/mathjax.js';
       const mj = doc.createElement('script'); mj.id = 'MathJax-script'; mj.async = true; mj.src = this.MATHJAX;
-      const post = q('script[src*="/assets/js/dist/"]');
+      const post = q('script[src*="/assets/js/site.js"]');
       (post ? post.parentNode : doc.head).insertBefore(cfg, post ? post.nextSibling : null);
       cfg.after(mj);
     }

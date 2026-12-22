@@ -1,0 +1,5 @@
+---
+layout: page
+---
+{% assign tags = '' | split: '' %}{% for t in site.tags %}{% assign tags = tags | push: t[0] %}{% endfor %}{% assign tags = tags | sort_natural %}
+<div class="tag-cloud">{% for t in tags %}<a class="post-tag" href="/tags/{{ t | slugify }}/">{{ t }} <span>{{ site.tags[t].size }}</span></a> {% endfor %}</div>

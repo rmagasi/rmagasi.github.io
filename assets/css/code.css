@@ -1,0 +1,104 @@
+/* Code colours, moved unchanged from the old _includes/metadata-hook.html.
+   Light: style of the VS Code Markdown preview. Dark: same colour family per token, brightened.
+   PowerShell is coloured by highlight.js, every other language by Rouge, CSV and log by assets/js/site.js.
+   All pass 4.5:1 on the code background of site.css (--code-bg). Check contrast before changing either. */
+.language-powershell .rouge-code pre.hljs { background: transparent; }
+
+/* Light mode code colours in the style of the VS Code Markdown preview (Oct 2026, its
+   highlight.css light section). PowerShell via highlight.js, every Rouge language via the
+   generic set, XML, HTML, YAML and Markdown with overrides. Five preview colours darkened
+   to pass 4.5:1 on #f6f8fa. Dark mode is not touched */
+html:not([data-mode="dark"]) pre.hljs { color: #24292f; }
+html:not([data-mode="dark"]) .hljs-comment, html:not([data-mode="dark"]) .hljs-number, html:not([data-mode="dark"]) .hljs-variable, html:not([data-mode="dark"]) .hljs-class { color: #008000; font-style: normal; }
+html:not([data-mode="dark"]) .hljs-keyword, html:not([data-mode="dark"]) .hljs-name, html:not([data-mode="dark"]) .hljs-tag, html:not([data-mode="dark"]) .hljs-selector-tag { color: #0000ff; }
+html:not([data-mode="dark"]) .hljs-built_in { color: #0074c2; }
+html:not([data-mode="dark"]) .hljs-string, html:not([data-mode="dark"]) .hljs-literal, html:not([data-mode="dark"]) .hljs-type, html:not([data-mode="dark"]) .hljs-section, html:not([data-mode="dark"]) .hljs-attribute { color: #a31515; }
+html:not([data-mode="dark"]) .hljs-meta, html:not([data-mode="dark"]) .hljs-subst { color: #247992; }
+html:not([data-mode="dark"]) .hljs-title, html:not([data-mode="dark"]) .hljs-doctag { color: #6f6f6f; font-weight: 400; }
+html:not([data-mode="dark"]) .hljs-attr { color: #e30000; }
+html:not([data-mode="dark"]) .hljs-function, html:not([data-mode="dark"]) .hljs-params, html:not([data-mode="dark"]) .hljs-operator { color: inherit; }
+html:not([data-mode="dark"]) div.highlight .c, html:not([data-mode="dark"]) div.highlight .ch, html:not([data-mode="dark"]) div.highlight .cd, html:not([data-mode="dark"]) div.highlight .cm, html:not([data-mode="dark"]) div.highlight .cp, html:not([data-mode="dark"]) div.highlight .cpf, html:not([data-mode="dark"]) div.highlight .c1, html:not([data-mode="dark"]) div.highlight .cs { color: #008000; font-style: normal; }
+html:not([data-mode="dark"]) div.highlight .k, html:not([data-mode="dark"]) div.highlight .kd, html:not([data-mode="dark"]) div.highlight .kn, html:not([data-mode="dark"]) div.highlight .kp, html:not([data-mode="dark"]) div.highlight .kr, html:not([data-mode="dark"]) div.highlight .kv { color: #0000ff; }
+html:not([data-mode="dark"]) div.highlight .kc, html:not([data-mode="dark"]) div.highlight .kt { color: #a31515; }
+html:not([data-mode="dark"]) div.highlight .s, html:not([data-mode="dark"]) div.highlight .sa, html:not([data-mode="dark"]) div.highlight .sb, html:not([data-mode="dark"]) div.highlight .sc, html:not([data-mode="dark"]) div.highlight .dl, html:not([data-mode="dark"]) div.highlight .sd, html:not([data-mode="dark"]) div.highlight .s2, html:not([data-mode="dark"]) div.highlight .se, html:not([data-mode="dark"]) div.highlight .sh, html:not([data-mode="dark"]) div.highlight .sx, html:not([data-mode="dark"]) div.highlight .s1, html:not([data-mode="dark"]) div.highlight .ss, html:not([data-mode="dark"]) div.highlight .sr { color: #a31515; }
+html:not([data-mode="dark"]) div.highlight .m, html:not([data-mode="dark"]) div.highlight .mb, html:not([data-mode="dark"]) div.highlight .mf, html:not([data-mode="dark"]) div.highlight .mh, html:not([data-mode="dark"]) div.highlight .mi, html:not([data-mode="dark"]) div.highlight .il, html:not([data-mode="dark"]) div.highlight .mo, html:not([data-mode="dark"]) div.highlight .mx { color: #008000; }
+html:not([data-mode="dark"]) div.highlight .nb { color: #0074c2; }
+html:not([data-mode="dark"]) div.highlight .nf, html:not([data-mode="dark"]) div.highlight .fm, html:not([data-mode="dark"]) div.highlight .nd { color: #6f6f6f; }
+html:not([data-mode="dark"]) div.highlight .nv, html:not([data-mode="dark"]) div.highlight .vc, html:not([data-mode="dark"]) div.highlight .vg, html:not([data-mode="dark"]) div.highlight .vi, html:not([data-mode="dark"]) div.highlight .vm { color: #008000; }
+html:not([data-mode="dark"]) div.highlight .nn, html:not([data-mode="dark"]) div.highlight .no, html:not([data-mode="dark"]) div.highlight .nc, html:not([data-mode="dark"]) div.highlight .ne, html:not([data-mode="dark"]) div.highlight .nl, html:not([data-mode="dark"]) div.highlight .py, html:not([data-mode="dark"]) div.highlight .bp, html:not([data-mode="dark"]) div.highlight .nt, html:not([data-mode="dark"]) div.highlight .pi, html:not([data-mode="dark"]) div.highlight .o, html:not([data-mode="dark"]) div.highlight .ow { color: #24292f; }
+html:not([data-mode="dark"]) div.highlight .na { color: #e30000; }
+html:not([data-mode="dark"]) div.highlight .gh, html:not([data-mode="dark"]) div.highlight .gu { color: #a31515; font-weight: 400; }
+html:not([data-mode="dark"]) .language-xml div.highlight .nt, html:not([data-mode="dark"]) .language-html div.highlight .nt { color: #0000ff; }
+html:not([data-mode="dark"]) .language-yaml div.highlight .nn { color: #247992; }
+html:not([data-mode="dark"]) .language-markdown div.highlight .nv { color: #a31515; }
+html:not([data-mode="dark"]) .language-markdown div.highlight .sx { color: #00789e; }
+
+/* Dark mode code colours matched to the light block above (Oct 2026): same colour family
+   per token, brightened for the dark code background #151515, all pass 4.5:1. Replaces
+   Atom One Dark and Chirpy's dark Rouge colours for code, log and CSV keep their own */
+html[data-mode="dark"] pre.hljs { color: #d0d0d0; }
+html[data-mode="dark"] .hljs-comment, html[data-mode="dark"] .hljs-number, html[data-mode="dark"] .hljs-variable, html[data-mode="dark"] .hljs-class { color: #5fb35f; font-style: normal; }
+html[data-mode="dark"] .hljs-keyword, html[data-mode="dark"] .hljs-name, html[data-mode="dark"] .hljs-tag, html[data-mode="dark"] .hljs-selector-tag { color: #569cd6; }
+html[data-mode="dark"] .hljs-built_in { color: #4fc1ff; }
+html[data-mode="dark"] .hljs-string, html[data-mode="dark"] .hljs-literal, html[data-mode="dark"] .hljs-type, html[data-mode="dark"] .hljs-section, html[data-mode="dark"] .hljs-attribute { color: #ce9178; }
+html[data-mode="dark"] .hljs-meta, html[data-mode="dark"] .hljs-subst { color: #4ec9b0; }
+html[data-mode="dark"] .hljs-title, html[data-mode="dark"] .hljs-doctag { color: #9b9b9b; font-weight: 400; }
+html[data-mode="dark"] .hljs-attr { color: #f47067; }
+html[data-mode="dark"] .hljs-function, html[data-mode="dark"] .hljs-params, html[data-mode="dark"] .hljs-operator { color: inherit; }
+html[data-mode="dark"] div.highlight .c, html[data-mode="dark"] div.highlight .ch, html[data-mode="dark"] div.highlight .cd, html[data-mode="dark"] div.highlight .cm, html[data-mode="dark"] div.highlight .cp, html[data-mode="dark"] div.highlight .cpf, html[data-mode="dark"] div.highlight .c1, html[data-mode="dark"] div.highlight .cs { color: #5fb35f; font-style: normal; }
+html[data-mode="dark"] div.highlight .k, html[data-mode="dark"] div.highlight .kd, html[data-mode="dark"] div.highlight .kn, html[data-mode="dark"] div.highlight .kp, html[data-mode="dark"] div.highlight .kr, html[data-mode="dark"] div.highlight .kv { color: #569cd6; }
+html[data-mode="dark"] div.highlight .kc, html[data-mode="dark"] div.highlight .kt { color: #ce9178; }
+html[data-mode="dark"] div.highlight .s, html[data-mode="dark"] div.highlight .sa, html[data-mode="dark"] div.highlight .sb, html[data-mode="dark"] div.highlight .sc, html[data-mode="dark"] div.highlight .dl, html[data-mode="dark"] div.highlight .sd, html[data-mode="dark"] div.highlight .s2, html[data-mode="dark"] div.highlight .se, html[data-mode="dark"] div.highlight .sh, html[data-mode="dark"] div.highlight .sx, html[data-mode="dark"] div.highlight .s1, html[data-mode="dark"] div.highlight .ss, html[data-mode="dark"] div.highlight .sr { color: #ce9178; }
+html[data-mode="dark"] div.highlight .m, html[data-mode="dark"] div.highlight .mb, html[data-mode="dark"] div.highlight .mf, html[data-mode="dark"] div.highlight .mh, html[data-mode="dark"] div.highlight .mi, html[data-mode="dark"] div.highlight .il, html[data-mode="dark"] div.highlight .mo, html[data-mode="dark"] div.highlight .mx { color: #5fb35f; }
+html[data-mode="dark"] div.highlight .nb { color: #4fc1ff; }
+html[data-mode="dark"] div.highlight .nf, html[data-mode="dark"] div.highlight .fm, html[data-mode="dark"] div.highlight .nd { color: #9b9b9b; }
+html[data-mode="dark"] div.highlight .nv, html[data-mode="dark"] div.highlight .vc, html[data-mode="dark"] div.highlight .vg, html[data-mode="dark"] div.highlight .vi, html[data-mode="dark"] div.highlight .vm { color: #5fb35f; }
+html[data-mode="dark"] div.highlight .nn, html[data-mode="dark"] div.highlight .no, html[data-mode="dark"] div.highlight .nc, html[data-mode="dark"] div.highlight .ne, html[data-mode="dark"] div.highlight .nl, html[data-mode="dark"] div.highlight .py, html[data-mode="dark"] div.highlight .bp, html[data-mode="dark"] div.highlight .nt, html[data-mode="dark"] div.highlight .pi, html[data-mode="dark"] div.highlight .p, html[data-mode="dark"] div.highlight .o, html[data-mode="dark"] div.highlight .ow { color: #d0d0d0; }
+html[data-mode="dark"] div.highlight .na { color: #f47067; }
+html[data-mode="dark"] div.highlight .gh, html[data-mode="dark"] div.highlight .gu { color: #ce9178; font-weight: 400; background-color: transparent; }
+html[data-mode="dark"] .language-xml div.highlight .nt, html[data-mode="dark"] .language-html div.highlight .nt { color: #569cd6; }
+html[data-mode="dark"] .language-yaml div.highlight .nn { color: #4ec9b0; }
+html[data-mode="dark"] .language-markdown div.highlight .nv { color: #ce9178; }
+html[data-mode="dark"] .language-markdown div.highlight .sx { color: #3bb9e0; }
+
+/* CSV rainbow columns for plaintext blocks with file="*.csv" (Oct 2026). Light+ colours,
+   Dark+ in dark mode, colours repeat after 8 columns, all pass 4.5:1 */
+.csv-h { font-weight: 700; }
+.csv-comma { color: #57606a; }
+.csv-c0 { color: #001080; }
+.csv-c1 { color: #a31515; }
+.csv-c2 { color: #0b6e4f; }
+.csv-c3 { color: #795e26; }
+.csv-c4 { color: #af00db; }
+.csv-c5 { color: #1a6e86; }
+.csv-c6 { color: #0000ff; }
+.csv-c7 { color: #800000; }
+[data-mode="dark"] .csv-comma { color: #8b949e; }
+[data-mode="dark"] .csv-c0 { color: #9cdcfe; }
+[data-mode="dark"] .csv-c1 { color: #ce9178; }
+[data-mode="dark"] .csv-c2 { color: #b5cea8; }
+[data-mode="dark"] .csv-c3 { color: #dcdcaa; }
+[data-mode="dark"] .csv-c4 { color: #c586c0; }
+[data-mode="dark"] .csv-c5 { color: #4ec9b0; }
+[data-mode="dark"] .csv-c6 { color: #569cd6; }
+[data-mode="dark"] .csv-c7 { color: #d7ba7d; }
+
+/* Log highlighting for plaintext blocks with file="*.log" (Oct 2026), light default, dark below */
+.log-ts { color: #1a6e86; }
+.log-err { color: #cf222e; font-weight: 700; }
+.log-warn { color: #9a6700; font-weight: 700; }
+.log-info { color: #0451a5; }
+.log-dbg { color: #57606a; }
+.log-comp { color: #795e26; }
+.log-str { color: #a31515; }
+.log-path { color: #001080; }
+.log-num { color: #0b6e4f; }
+[data-mode="dark"] .log-ts { color: #4ec9b0; }
+[data-mode="dark"] .log-err { color: #f55f5f; font-weight: 700; }
+[data-mode="dark"] .log-warn { color: #cca700; font-weight: 700; }
+[data-mode="dark"] .log-info { color: #3794ff; }
+[data-mode="dark"] .log-dbg { color: #8b949e; }
+[data-mode="dark"] .log-comp { color: #dcdcaa; }
+[data-mode="dark"] .log-str { color: #ce9178; }
+[data-mode="dark"] .log-path { color: #9cdcfe; }
+[data-mode="dark"] .log-num { color: #b5cea8; }

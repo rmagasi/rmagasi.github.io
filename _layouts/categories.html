@@ -1,0 +1,13 @@
+---
+layout: page
+---
+{% assign topics = '' | split: '' %}
+{% for c in site.categories %}{% capture n %}{{ c[1].size | plus: 1000 }}|{{ c[0] }}{% endcapture %}{% assign topics = topics | push: n %}{% endfor %}
+{% assign topics = topics | sort | reverse %}
+{% for t in topics %}{% assign name = t | split: '|' | last %}{% assign posts = site.categories[name] %}
+<section class="group">
+  <h2><a href="/categories/{{ name | slugify }}/">{{ name }}</a> <small>{{ posts.size }} {% if posts.size == 1 %}post{% else %}posts{% endif %}</small></h2>
+  <ul class="rows">{% for p in posts limit: 4 %}<li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %b %Y' }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  {% if posts.size > 4 %}<p><a href="/categories/{{ name | slugify }}/">All {{ posts.size }} posts in {{ name }}</a></p>{% endif %}
+</section>
+{% endfor %}

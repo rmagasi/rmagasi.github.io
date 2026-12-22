@@ -1,0 +1,10 @@
+---
+layout: page
+---
+{% assign years = site.posts | group_by_exp: 'p', "p.date | date: '%Y'" %}
+{% for y in years %}
+<section class="group">
+  <h2>{{ y.name }} <small>{{ y.items.size }} posts</small></h2>
+  <ul class="rows">{% for p in y.items %}<li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %b' }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+</section>
+{% endfor %}

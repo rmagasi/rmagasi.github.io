@@ -1,0 +1,4 @@
+# Page names (file names in _tabs) in the order they are shown.
+# Labels come from _data/locales/en.yml, section tabs.
+main: [categories, tags, archives, about, blogroll, contact]
+footer: [privacy-policy, disclaimer, impressum]

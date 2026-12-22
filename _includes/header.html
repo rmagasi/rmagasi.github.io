@@ -1,0 +1,17 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#0056b2"/><path fill="#fff" d="M13.62 68.92V31.08H28.37Q32.69 31.08 35.71 32.61Q38.73 34.13 40.32 36.9Q41.9 39.67 41.9 43.4Q41.9 47.13 40.29 49.83Q38.68 52.54 35.62 53.97Q32.56 55.41 28.19 55.41H18.19V49.14H26.95Q29.33 49.14 30.86 48.49Q32.38 47.84 33.14 46.56Q33.9 45.28 33.9 43.4Q33.9 41.47 33.14 40.16Q32.38 38.85 30.84 38.17Q29.31 37.48 26.92 37.48H21.36V68.92ZM34.67 68.92 25.45 51.7H33.85L43.25 68.92ZM44.77 68.92V31.08H56.65L62.79 48.45Q63.18 49.67 63.67 51.6Q64.17 53.53 64.67 55.76Q65.18 58 65.63 60.11Q66.07 62.21 66.35 63.76H64.85Q65.13 62.24 65.58 60.14Q66.02 58.05 66.53 55.81Q67.04 53.58 67.53 51.62Q68.03 49.67 68.41 48.45L74.45 31.08H86.38V68.92H78.59V51.09Q78.59 49.85 78.63 47.99Q78.66 46.14 78.73 44Q78.79 41.85 78.84 39.68Q78.89 37.51 78.92 35.58H79.4Q78.92 37.69 78.33 39.93Q77.75 42.18 77.15 44.29Q76.56 46.39 76.02 48.16Q75.49 49.92 75.11 51.09L68.84 68.92H62.31L55.94 51.09Q55.56 49.92 55.03 48.18Q54.49 46.45 53.9 44.34Q53.3 42.23 52.69 39.98Q52.08 37.74 51.55 35.58H52.13Q52.16 37.41 52.21 39.56Q52.26 41.72 52.32 43.89Q52.38 46.06 52.42 47.93Q52.46 49.8 52.46 51.09V68.92Z"/></svg>
+      EUC Insights</a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      {% for t in site.data.nav.main %}
+      <a href="/{{ t }}/"{% capture u %}/{{ t }}/{% endcapture %}{% if page.url == u %} aria-current="page"{% endif %}>{{ site.data.locales.en.tabs[t] }}</a>
+      {% endfor %}
+      <a class="ext" href="https://igel-mcp.com" target="_blank" rel="noopener" aria-label="igel-mcp, opens in a new tab">igel-mcp<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11M19 5L6 18"/></svg></a>
+    </nav>
+    <button type="button" id="search-trigger" class="icon" aria-label="Search posts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button type="button" id="mode-toggle" class="mode" aria-label="Switch between light and dark mode"></button>
+    <button type="button" id="menu" class="icon" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
