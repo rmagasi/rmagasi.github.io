@@ -1,7 +1,7 @@
 # EUC Insights - robertmagasi.com
 
 Personal technical blog by **Robert Magasi** - Senior EUC & Workplace Consultant.
-Real-world Citrix, AVD, and EUC knowledge from 15+ years in IT.
+Real-world Citrix, IGEL, and EUC knowledge from 15+ years in IT.
 
 ## Stack
 
