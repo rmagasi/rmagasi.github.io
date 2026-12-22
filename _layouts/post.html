@@ -21,7 +21,7 @@ layout: default
     <main id="main" class="sheet">
       <article data-toc="{{ page.toc }}">
         <header>
-          <p class="crumbs"><a href="/">Posts</a>{% for c in page.categories %} <a{% if forloop.first %} class="pill"{% endif %} href="/categories/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</p>
+          <p class="crumbs"><a href="/">Home</a>{% for c in page.categories %} <a{% if forloop.first %} class="pill"{% endif %} href="/categories/{{ c | slugify }}/">{{ c }}</a>{% endfor %}</p>
           <h1>{{ page.title | replace: '_', '_<wbr>' }}</h1>
           <div class="post-meta">
             <span>Posted {% include datetime.html date=page.date lang='en' %}</span>

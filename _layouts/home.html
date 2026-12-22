@@ -21,7 +21,7 @@ layout: default
   <div class="wrap with-side">
     <section id="posts">
       <div class="list-head">
-        <h2>Posts</h2>
+        <h2>Home</h2>
         {% assign tops = '' | split: '' %}{% for p in site.posts %}{% assign tops = tops | push: p.categories[0] %}{% endfor %}{% assign tops = tops | uniq | sort %}
         <div class="filters" role="group" aria-label="Filter by category"><button type="button" data-filter="" aria-pressed="true">All</button>{% for t in tops %}<button type="button" data-filter="{{ t | escape }}" aria-pressed="false">{{ t }}</button>{% endfor %}</div>
       </div>
