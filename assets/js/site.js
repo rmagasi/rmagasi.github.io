@@ -91,6 +91,16 @@
     spy();
   }
 
+  /* Back to top, shows after about one screen */
+  var up = $('#to-top');
+  function showUp() { up.hidden = scrollY < innerHeight * .8; }
+  addEventListener('scroll', showUp, { passive: true });
+  up.addEventListener('click', function () {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('.brand').focus({ preventScroll: true });
+  });
+  showUp();
+
   /* Copy buttons */
   function copy(text, done) { if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); }
   $$('.code-header button').forEach(function (b) {
