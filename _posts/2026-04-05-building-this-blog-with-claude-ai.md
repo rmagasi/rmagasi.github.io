@@ -1,7 +1,7 @@
 ---
 title: "Building This Blog With Claude AI"
 date: 2026-04-05 09:00:00 +0200
-last_modified_at: 2026-10-17 00:00:00 +0200
+last_modified_at: 2026-12-22 00:00:00 +0100
 author: robert
 categories: ["Meta", "AI"]
 tags: ["claude", "ai", "jekyll", "chirpy", "github-pages", "blog", "automation"]
@@ -10,6 +10,9 @@ image:
   path: /assets/img/posts/og-building-blog-ai.png
   alt: "Building This Blog With Claude AI"
 ---
+
+> **Update, December 2026:** this blog no longer uses the Chirpy theme. The parts about Chirpy, `metadata-hook.html` and `compress_html` describe the first version and only help you if you run Chirpy yourself. The post editor is still the one described here. What changed: [New Look: EUC Insights Without Chirpy](/posts/new-design-without-chirpy/).
+{: .prompt-info }
 
 I've been wanting a proper technical blog for years. Not a WordPress site with twenty plugins, not a Medium profile where I don't own the content - something lean, fast, and fully mine. I knew the stack I wanted: **GitHub Pages + Jekyll**. What I didn't want was to spend weeks in configuration files and CSS rabbit holes when I had actual work to do.
 
@@ -184,6 +187,7 @@ But here's what I didn't have to do: learn every corner of Jekyll, Chirpy, and C
 
 ## Related
 
+- [New Look: EUC Insights Without Chirpy](/posts/new-design-without-chirpy/) - what replaced the theme from this post in December 2026
 - [My Second Brain: Claude, Obsidian and Git](/posts/second-brain-architecture/) - where the Claude workflow from this post went next, a knowledge base in Obsidian and git that now feeds this blog
 
 ---

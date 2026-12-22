@@ -102,3 +102,6 @@ html[data-mode="dark"] .language-markdown div.highlight .sx { color: #3bb9e0; }
 [data-mode="dark"] .log-str { color: #ce9178; }
 [data-mode="dark"] .log-path { color: #9cdcfe; }
 [data-mode="dark"] .log-num { color: #b5cea8; }
+
+/* JetBrains Mono joins characters such as -< and --, in commands every character has to stay readable */
+code, pre, kbd, samp { font-variant-ligatures: none; }
