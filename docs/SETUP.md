@@ -1,5 +1,11 @@
 # Blog setup & configuration
 
+> **Redesign, December 2026.** The site no longer uses the Chirpy theme. Everything below about the
+> theme (config keys, `metadata-hook.html`, layout overrides, `assets/lib`, sidebar order) describes the
+> old setup. Current structure and conventions: [README](../README.md). The parts on the editor,
+> workflows, comments, analytics and publishing still apply.
+
+
 **Site:** [robertmagasi.com](https://robertmagasi.com) — *EUC Insights by Robert*
 **Repo:** [`rmagasi/rmagasi.github.io`](https://github.com/rmagasi/rmagasi.github.io)
 **Author:** Robert Magasi

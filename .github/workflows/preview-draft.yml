@@ -1,6 +1,6 @@
 name: "Preview draft branch"
 
-# Runs the full Chirpy build on any non-main branch push. Purpose: catch
+# Runs the full site build on any non-main branch push. Purpose: catch
 # rendering drift between the editor's preview and the real Jekyll output
 # before merging to main. Uploads the built `_site/` as a workflow artifact
 # so you can download + open locally.
@@ -42,7 +42,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          submodules: true
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -53,8 +52,8 @@ jobs:
       - name: Build site
         run: bundle exec jekyll b -d "_site"
         env:
-          # Match the production build so Chirpy emits the same HTML shape
-          # (Disqus / Google Analytics / sitemap / excluded posts behave right).
+          # Match the production build
+          # (analytics and excluded posts behave right).
           JEKYLL_ENV: "production"
 
       - name: Lint HTML

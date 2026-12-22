@@ -1,0 +1,23 @@
+<aside class="side">
+  {% unless page.url == '/about/' %}
+  <section class="box">
+    <div class="who"><img src="/assets/img/avatar.jpg" alt="" width="60" height="60"><p><strong>Robert Magasi</strong><br>Senior EUC &amp; Workplace Consultant</p></div>
+    <p>Based in Wetzikon, Switzerland. In EUC since 2011, certified for Citrix, Azure Virtual Desktop and IGEL.</p>
+    <p class="row-links"><a href="https://www.linkedin.com/in/robertmagasi/">LinkedIn</a> <a href="https://github.com/rmagasi">GitHub</a></p>
+  </section>
+  {% endunless %}
+  <section class="box topics">
+    <h2>Topics</h2>
+    {% assign topics = '' | split: '' %}
+    {% for c in site.categories %}{% capture n %}{{ c[1].size | plus: 1000 }}|{{ c[0] }}{% endcapture %}{% assign topics = topics | push: n %}{% endfor %}
+    {% assign topics = topics | sort | reverse %}
+    {% for t in topics %}{% assign p = t | split: '|' %}
+    <a href="/categories/{{ p[1] | slugify }}/" data-filter="{{ p[1] | escape }}"><span>{{ p[1] }}</span><span>{{ p[0] | minus: 1000 }}</span></a>
+    {% endfor %}
+  </section>
+  <section class="box">
+    <h2>Open source: igel-mcp</h2>
+    <p>A read-only MCP server that lets AI assistants answer questions about an IGEL UMS.</p>
+    <p><a href="https://igel-mcp.com">igel-mcp.com</a></p>
+  </section>
+</aside>

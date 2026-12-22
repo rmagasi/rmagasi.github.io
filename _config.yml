@@ -1,123 +1,37 @@
-# The Site Configuration
+# EUC Insights, https://robertmagasi.com
+# Jekyll without a theme. Layouts in _layouts, styles in assets/css, scripts in assets/js/site.js.
 
-# Import the theme
-theme: jekyll-theme-chirpy
-
-# The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
-# If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
-# otherwise, the layout language will use the default value of 'en'.
+title: Robert Magasi
+tagline: EUC Insights by Robert
+description: >- # used by the seo meta tags and the feed
+  Real-world Citrix, AVD and EUC knowledge from 15+ years in IT.
+url: "https://robertmagasi.com"
+baseurl: ""
 lang: en
-
-# Change to your timezone › https://zones.arilyn.cc
 timezone: Europe/Zurich
 
-# jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
-# ↓ --------------------------
-
-title: Robert Magasi # the main title
-
-tagline: EUC Insights by Robert # it will display as the subtitle
-
-description: >- # used by seo meta and the atom feed
-  Real-world Citrix, AVD and EUC knowledge from 15+ years in IT.
-
-# Fill in the protocol & hostname for your site.
-# E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://robertmagasi.com"
-
-github:
-  username: rmagasi # change to your GitHub username
-
-# twitter:
-#   username: twitter_username # change to your Twitter username
-
 social:
-  # Change to your full name.
-  # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Robert Magasi
-  email: # robert@magasi.me
-  links:
-    # The first element serves as the copyright owner's link
-    # - https://twitter.com/username # change to your Twitter homepage
-    # - https://github.com/username # change to your GitHub homepage
-    # Uncomment below to add more social links
-    # - https://www.facebook.com/username
+  links: # the first one is the default author link
     - https://www.linkedin.com/in/robertmagasi/
 
-# Site Verification Settings
 webmaster_verifications:
   google: fhIevT8oty3_FLembH4WGq4e4nBlgkKEGsENGTjvL90
   bing: ACCFAB17EDAFBCC20D4853024023AB8E
-  alexa: # fill in your Alexa verification code
-  yandex: # fill in your Yandex verification code
-  baidu: # fill in your Baidu verification code
-  facebook: # fill in your Facebook verification code
 
-# ↑ --------------------------
-# The end of `jekyll-seo-tag` settings
-
-# Web Analytics Settings
 analytics:
-  google:
-    id: # removed — using GoatCounter instead
   goatcounter:
     id: robertmagasi
-  umami:
-    id: # fill in your Umami ID
-    domain: # fill in your Umami domain
-  matomo:
-    id: # fill in your Matomo ID
-    domain: # fill in your Matomo domain
-  cloudflare:
-    id: # fill in your Cloudflare Web Analytics token
-  fathom:
-    id: # fill in your Fathom Site ID
 
-# Page views settings
-pageviews:
-  provider: # disabled - view counter hidden on posts. GoatCounter tracking stays active via analytics.goatcounter.id
+# Preview image for every page without an own image
+social_preview_image: /assets/img/og_image.png
 
-# Prefer color scheme setting.
-#
-# Note: Keep empty will follow the system prefer color by default,
-# and there will be a toggle to switch the theme between dark and light
-# on the bottom left of the sidebar.
-#
-# Available options:
-#
-#     light — Use the light color scheme
-#     dark — Use the dark color scheme
-#
-theme_mode: # [light | dark]
-
-# The CDN endpoint for media resources.
-# Notice that once it is assigned, the CDN url
-# will be added to all media resources (site avatar, posts' images, audio and video files) paths starting with '/'
-#
-# e.g. 'https://cdn.com'
-cdn:
-
-# the avatar on sidebar, support local or CORS resources
-avatar: /assets/img/avatar.jpg
-
-# The URL of the site-wide social preview image used in SEO `og:image` meta tag.
-# It can be overridden by a customized `page.image` in front matter.
-social_preview_image: /assets/img/og_image.png # string, local or CORS resources
-
-# boolean type, the global switch for TOC in posts.
+# Contents next to the article. Switch it off for one post with `toc: false` in its front matter.
 toc: true
 
+# Used by _includes/comments/giscus.html
 comments:
-  # Global switch for the post-comment system. Keeping it empty means disabled.
   provider: giscus
-  # The provider options are as follows:
-  disqus:
-    shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
-  # utterances settings › https://utteranc.es/
-  utterances:
-    repo: # <gh-username>/<repo>
-    issue_term: # < url | pathname | title | ...>
-  # Giscus options › https://giscus.app
   giscus:
     repo: rmagasi/rmagasi.github.io
     repo_id: R_kgDORnNHRw
@@ -129,41 +43,16 @@ comments:
     lang: en
     reactions_enabled: 1
 
-# Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
-assets:
-  self_host:
-    enabled: true # fonts and libraries come from assets/lib (git submodule), no Google Fonts or jsDelivr requests
-    # specify the Jekyll environment, empty means both
-    # only works if `assets.self_host.enabled` is 'true'
-    env: # [development | production]
-
-pwa:
-  enabled: true # The option for PWA feature (installable)
-  cache:
-    enabled: false # The option for PWA offline cache
-    # Paths defined here will be excluded from the PWA cache.
-    # Usually its value is the `baseurl` of another website that
-    # shares the same domain name as the current website.
-    deny_paths:
-      # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
-
-paginate: 10
-
-# The base URL of your site
-baseurl: ""
-
-# ------------ The following options are not recommended to be modified ------------------
-
 kramdown:
   footnote_backlink: "&#8617;&#xfe0e;"
   syntax_highlighter: rouge
-  syntax_highlighter_opts: # Rouge Options › https://github.com/jneen/rouge#full-options
+  syntax_highlighter_opts:
     css_class: highlight
     default_lang: plaintext
     span:
       line_numbers: false
     block:
-      line_numbers: true
+      line_numbers: true # the numbers are hidden in site.css, the post editor expects this HTML
       start_line: 1
 
 collections:
@@ -173,22 +62,20 @@ collections:
 
 defaults:
   - scope:
-      path: "" # An empty string here means all files in the project
+      path: ""
       type: posts
     values:
       layout: post
-      comments: true # Enable comments in posts.
-      toc: true # Display TOC column in posts.
-      # DO NOT modify the following parameter unless you are confident enough
-      # to update the code of all other post links in this project.
-      permalink: /posts/:title/
+      comments: true
+      toc: true
+      permalink: /posts/:title/ # never change, every link to a post depends on it
   - scope:
       path: _drafts
     values:
       comments: false
   - scope:
       path: ""
-      type: tabs # see `site.collections`
+      type: tabs
     values:
       layout: page
       permalink: /:title/
@@ -196,35 +83,6 @@ defaults:
       path: "editor" # the post editor is noindex, keep it out of sitemap.xml
     values:
       sitemap: false
-
-sass:
-  style: compressed
-
-compress_html:
-  clippings: all
-  comments: all
-  endings: all
-  profile: false
-  blanklines: false
-  ignore:
-    envs: [development]
-
-exclude:
-  - "*.gem"
-  - "*.gemspec"
-  - docs
-  - tools
-  - README.md
-  - LICENSE
-  - chirpy.skill
-  # Unused theme libraries, about 20 MB of the assets/lib submodule. A post that sets
-  # `math: true` needs MathJax back in the build, `mermaid: true` needs Mermaid.
-  # htmlproofer fails the deploy if one is used while it is still excluded here.
-  - assets/lib/mathjax
-  - assets/lib/mermaid
-  - purgecss.js
-  - "*.config.js"
-  - "package*.json"
 
 jekyll-archives:
   enabled: [categories, tags]
@@ -234,3 +92,14 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
+
+exclude:
+  - "*.gem"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - THIRD-PARTY-NOTICES.md
+  - Gemfile
+  - Gemfile.lock
+  - chirpy.skill

@@ -36,7 +36,7 @@ The contact form is processed by [Formspree](https://formspree.io/). When you pr
 Fonts, icons and JavaScript libraries are served from this site itself. Reading a page does not contact Google Fonts or any other content delivery network.
 
 ### No cookies
-This site does not set any first-party cookies. GoatCounter is cookieless by design. Giscus may set cookies only if you interact with the comment section.
+This site does not set any first-party cookies. GoatCounter is cookieless by design. Giscus may set cookies only if you interact with the comment section. If you switch between light and dark mode, that choice is saved in your browser only, it is never sent anywhere.
 
 ## Legal basis (GDPR)
 

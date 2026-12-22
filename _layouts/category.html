@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<div class="dots">
+  <div class="wrap with-side">
+    <main id="main">
+      <p class="crumbs"><a href="/categories/">Categories</a></p>
+      <div class="list-head"><h1>{{ page.title }}</h1><p>{{ page.posts.size }} {% if page.posts.size == 1 %}post{% else %}posts{% endif %}</p></div>
+      <div class="post-list">
+        {% for post in page.posts %}{% include post-item.html post=post h='h2' %}{% endfor %}
+      </div>
+    </main>
+    {% include sidebar.html %}
+  </div>
+</div>

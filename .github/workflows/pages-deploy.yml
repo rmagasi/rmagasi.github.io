@@ -31,9 +31,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          # assets/lib is the chirpy-static-assets submodule, needed because
-          # assets.self_host.enabled is true in _config.yml
-          submodules: true
 
       - name: Setup Pages
         id: pages

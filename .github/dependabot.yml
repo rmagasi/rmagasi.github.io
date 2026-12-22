@@ -19,8 +19,3 @@ updates:
     groups:
       gems:
         patterns: ["*"]
-    ignore:
-      # Chirpy upgrades are done by hand. _includes/head.html, _layouts/home.html,
-      # _layouts/post.html and _data/locales/en.yml are full copies of the theme
-      # files and have to be re-synced with every theme release.
-      - dependency-name: "jekyll-theme-chirpy"

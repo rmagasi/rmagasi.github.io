@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+{% include head.html %}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include header.html %}
+{{ content }}
+{% include footer.html %}
+<dialog id="search" aria-label="Search posts">
+  <form method="dialog">
+    <input id="search-input" type="search" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+    <button type="submit">Close</button>
+  </form>
+  <div id="search-results" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

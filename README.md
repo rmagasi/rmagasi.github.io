@@ -9,7 +9,7 @@ Real-world Citrix, AVD, and EUC knowledge from 15+ years in IT.
 |-------|--------|
 | Hosting | GitHub Pages (deployed via GitHub Actions) |
 | Generator | Jekyll 4.x |
-| Theme | [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) v7.4.1 (gem-based) |
+| Theme | None. Own layouts, plain CSS and one script, no libraries (since the redesign of December 2026) |
 | Comments | [Giscus](https://giscus.app) (GitHub Discussions-backed) |
 | Analytics | [GoatCounter](https://www.goatcounter.com/) (cookieless) |
 | Editor | Custom single-file HTML editor (`editor/index.html`, live at `/editor/`) |
@@ -39,27 +39,31 @@ Site will be available at http://localhost:4000.
 ## Repo layout
 
 ```
-_posts/        Published posts (YYYY-MM-DD-slug.md)
-_drafts/       Draft posts + post template
-_tabs/         Sidebar pages (About, Blogroll, Contact, legal pages)
-_includes/
-  metadata-hook.html   All custom JS/CSS
-  comments/giscus.html Giscus widget + theme sync
-_layouts/      Overrides for Chirpy's default layouts
-_data/         Author, contact, share config
-assets/img/    Avatar, OG images, favicons, post screenshots
-assets/scripts/ Downloadable scripts referenced in posts
+_posts/          Published posts (YYYY-MM-DD-slug.md)
+_drafts/         Draft posts and post template
+_tabs/           Pages (About, Blogroll, Contact, legal pages)
+_layouts/        home, post, page, categories, tags, archives, category, tag
+_includes/       head, header, footer, sidebar (left column), post-item (row in a post list), comments
+_data/nav.yml    Order of the menu and the footer links, labels in _data/locales/en.yml
+assets/css/      site.css (design, light and dark), code.css (code colours)
+assets/js/       site.js (light/dark, filter, contents, search, copy, picture viewer)
+assets/fonts/    Inter and JetBrains Mono, self-hosted
+assets/img/      Avatar, OG images, favicons, post screenshots
+assets/scripts/  Downloadable scripts referenced in posts
+editor/          Post editor
+redirects/       Old URLs that forward to the current ones
 ```
 
 ## Key conventions
 
 - **Author** is always `robert` (see `_data/authors.yml`)
-- **Categories** are title-cased; **tags** are lowercase-hyphenated
-- **OG images** are 1200×630 (generated at 2× for retina crispness)
-- **Custom CSS/JS** goes in `_includes/metadata-hook.html` - NOT `_sass/addon/custom.scss` (ignored in gem-based Chirpy)
-- **Inline scripts** must use `/* */` block comments, never `//` - `compress_html` breaks `//`
+- **Categories** are title-cased, the first one is the topic shown as a badge and as a filter. **Tags** are lowercase-hyphenated
+- **OG images** are 1200x630 (generated at 2x)
+- **Colours** are variables at the top of `site.css`. A new colour goes into both blocks, light and dark
+- **HTML inside a post** comes from `_includes/refactor-content.html`. The editor's site preview rebuilds the same HTML in the browser and fills the hooks listed at the top of `_layouts/post.html`. Change both sides together
+- **Code colours** are checked for 4.5:1 contrast on `--code-bg`
 
 ## License
 
 Post content © Robert Magasi. Code snippets unless otherwise noted are MIT-licensed.
-Chirpy theme is MIT-licensed - see [cotes2020/jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy).
+Third-party parts are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
