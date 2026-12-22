@@ -1,11 +1,12 @@
 <footer class="site-footer">
   <div class="wrap">
+    <p>© {{ 'now' | date: "%Y" }} Robert Magasi. All rights reserved.</p>
+    <p>Views expressed here are my own and do not represent my employer.</p>
     <nav aria-label="Legal and links">
       {% for t in site.data.nav.footer %}<a href="/{{ t }}/">{{ site.data.locales.en.tabs[t] }}</a>
       {% endfor %}<a href="/feed.xml">RSS</a>
       <a href="https://igel-mcp.com">igel-mcp.com</a>
     </nav>
-    <p>© {{ 'now' | date: "%Y" }} Robert Magasi. All rights reserved. Views expressed here are my own and do not represent my employer.</p>
   </div>
 </footer>
 {% comment %}
