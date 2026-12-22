@@ -281,6 +281,12 @@ div[class^="language-"] { margin: 18px 0; border: 1px solid var(--line); border-
 .site-footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 32px 40px; font-size: 14.5px; color: var(--muted); text-align: center; }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 14px; }
 .site-footer p { margin: 0; }
+/* centred under the text area, so it starts where the left column ends */
+@media (min-width: 861px) {
+  body:has(.with-side) .site-footer .wrap { padding-left: 306px; }
+  body:has(.shell) .site-footer .wrap { padding-left: 270px; }
+  body:has(.shell.post) .site-footer .wrap { padding-left: 232px; }
+}
 
 /* Search and picture viewer */
 dialog { color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 0; }
