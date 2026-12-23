@@ -11,17 +11,24 @@
   }
 
   /* Light and dark. The first visit follows the system, a click is remembered. */
-  $('#mode-toggle').addEventListener('click', function () {
-    var m = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-mode', m);
-    try { localStorage.setItem('theme', m); } catch (e) {}
+  $$('.mode').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-mode', m);
+      try { localStorage.setItem('theme', m); } catch (e) {}
+    });
   });
 
-  /* Menu on small screens */
+  /* Menu on small screens. Escape, a click on a link and a click outside close it. */
   var menu = $('#menu'), nav = $('#nav');
   function setMenu(open) { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); }
   menu.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) setMenu(false);
+  });
 
   /* Home: category filter and "Show all" */
   var list = $('#post-list');
