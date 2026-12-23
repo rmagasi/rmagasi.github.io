@@ -12,7 +12,7 @@ layout: default
       <p class="cta"><a class="btn btn-solid" href="#posts">Read the posts</a> <a class="btn btn-ghost" href="/about/">About Robert</a></p>
     </div>
     <a class="latest" href="{{ latest.url | relative_url }}">
-      <img src="{{ latest.image.path | default: site.social_preview_image }}" alt="" width="1200" height="630">
+      {% assign src = latest.image.path | default: site.social_preview_image %}{% include post-picture.html src=src sizes='(max-width: 600px) calc(100vw - 47px), (max-width: 860px) calc(100vw - 63px), (max-width: 1180px) calc(50vw - 59px), 532px' %}
       <span class="meta">Latest post, {{ latest.date | date: '%-d %B %Y' }}</span>
       <strong>{{ latest.title | replace: '_', '_<wbr>' }}</strong>
     </a>

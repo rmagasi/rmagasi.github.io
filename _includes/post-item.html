@@ -1,7 +1,7 @@
 {% assign p = include.post %}
 <article data-cats="{{ p.categories | join: '|' | escape }}">
   <a class="post-preview" href="{{ p.url | relative_url }}">
-    <img src="{{ p.image.path | default: site.social_preview_image }}" alt="" width="1200" height="630" loading="lazy">
+    {% assign src = p.image.path | default: site.social_preview_image %}{% include post-picture.html src=src sizes='(max-width: 600px) calc(100vw - 87px), 230px' lazy=true %}
     <div>
       <p class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %b %Y' }}</time> <span class="pill">{{ p.categories[0] }}</span>{% if p.categories[1] %} <span>{{ p.categories[1] }}</span>{% endif %}</p>
       <{{ include.h | default: 'h3' }}>{{ p.title | replace: '_', '_<wbr>' }}</{{ include.h | default: 'h3' }}>

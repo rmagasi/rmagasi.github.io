@@ -7,6 +7,9 @@ vendor
 .jekyll-metadata
 _site
 
+# Smaller copies of the post pictures, the deploy makes them (tools/post_picture_sizes.py)
+assets/img/posts/sizes
+
 # RubyGems
 *.gem
 

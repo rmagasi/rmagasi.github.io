@@ -97,6 +97,11 @@ draft as it is, so a draft with a date of today or earlier goes live at once.
 **Pictures** are saved with a 256-colour palette, about half the size. The scripts for post pictures and
 compression are in Robert's private `euc-insights-blog` skill, not in this repo.
 
+The blog shows them much smaller than 2400 pixels, and browsers shrink text badly. So the deploy makes sharp
+copies in the sizes the blog uses, with `tools/post_picture_sizes.py`, and `_includes/post-picture.html` offers
+them. They are not in git. To see them on your own PC, run `python3 tools/post_picture_sizes.py` before the build
+(needs Pillow). Without them the pages show the large picture. The large view and link previews always use it.
+
 ## 4. Configuration
 
 `_config.yml` is short and commented. The settings with side effects:
@@ -188,7 +193,7 @@ A new outside service needs a look at the [privacy page](../_tabs/privacy-policy
 
 | Workflow | Starts | What it does |
 |---|---|---|
-| `pages-deploy.yml`, Build and Deploy | push to `main` | Builds, checks internal links and pictures with htmlproofer, publishes. A broken internal link stops the deploy |
+| `pages-deploy.yml`, Build and Deploy | push to `main` | Makes the smaller post pictures, builds, checks internal links and pictures with htmlproofer, publishes. A broken internal link stops the deploy |
 | `preview-draft.yml`, Preview draft branch | push to another branch | Same build, the site is attached to the run as a zip file |
 | `link-check.yml`, External link check | Mondays | Checks links to other sites too. It changes nothing, a failed run only sends a mail |
 | `indexnow.yml`, IndexNow | after a deploy | Tells Bing and others which posts changed |

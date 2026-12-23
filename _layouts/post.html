@@ -26,7 +26,7 @@ layout: default
           <div class="post-meta">
             <span>Posted {% include datetime.html date=page.date lang='en' %}</span>
             {% if page.last_modified_at and page.last_modified_at != page.date %}<span>Updated {% include datetime.html date=page.last_modified_at lang='en' %}</span>{% endif %}
-            {% if page.image %}<div class="mt-3 mb-3"><a href="{{ page.image.path | default: page.image }}" class="popup img-link preview-img"><img src="{{ page.image.path | default: page.image }}" alt="{{ page.image.alt | default: page.title | escape }}" width="1200" height="630"></a>{% if page.image.alt %}<figcaption>{{ page.image.alt }}</figcaption>{% endif %}</div>{% endif %}
+            {% if page.image %}{% assign src = page.image.path | default: page.image %}{% assign alt = page.image.alt | default: page.title %}<div class="mt-3 mb-3"><a href="{{ src }}" class="popup img-link preview-img">{% include post-picture.html src=src alt=alt sizes='(max-width: 860px) calc(90vw - 17px), (max-width: 1172px) calc(90vw - 299px), 756px' %}</a>{% if page.image.alt %}<figcaption>{{ page.image.alt }}</figcaption>{% endif %}</div>{% endif %}
             <div class="d-flex"><img class="avatar" src="/assets/img/avatar.jpg" alt="" width="40" height="40"><strong>{{ site.data.authors[page.author].name | default: site.social.name }}</strong>{% include read-time.html content=content prompt=true lang='en' %}</div>
           </div>
         </header>

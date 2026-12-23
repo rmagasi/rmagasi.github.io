@@ -42,6 +42,12 @@ jobs:
           ruby-version: 3.3
           bundler-cache: true
 
+      - name: Prepare post pictures
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pictures"
+          "$RUNNER_TEMP/pictures/bin/pip" install --quiet "pillow>=12,<14"
+          "$RUNNER_TEMP/pictures/bin/python" tools/post_picture_sizes.py
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:

@@ -1,0 +1,10 @@
+{%- comment -%}
+  Picture of a post. Parameters: src, sizes (width on the page), alt, lazy.
+  Offers the copies from tools/post_picture_sizes.py if the build has them, the large picture otherwise.
+{%- endcomment -%}
+{%- assign file = include.src | split: '/' | last -%}
+{%- assign ext = file | split: '.' | last | prepend: '.' -%}
+{%- assign base = file | remove: ext | prepend: '/assets/img/posts/sizes/' -%}
+{%- assign probe = base | append: '-756.webp' -%}
+{%- assign copies = site.static_files | where: 'path', probe -%}
+<img src="{{ include.src }}"{% if copies.size > 0 %} srcset="{% assign widths = '230,460,532,756,945,1134,1512' | split: ',' %}{% for w in widths %}{{ base }}-{{ w }}.webp {{ w }}w, {% endfor %}{{ include.src }} 2400w" sizes="{{ include.sizes }}"{% endif %} alt="{{ include.alt | escape }}" width="1200" height="630"{% if include.lazy %} loading="lazy"{% endif %}>
