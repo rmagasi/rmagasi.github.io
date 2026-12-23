@@ -33,10 +33,10 @@
     {%- assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', og -%}
   {%- endunless -%}
   {%- if page.layout == 'category' -%}
-    {%- capture custom_desc -%}Browse EUC Insights posts in the {{ page.title }} category. Real-world Citrix, IGEL, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
+    {%- capture custom_desc -%}Browse EUC Insights posts in the {{ page.title }} category. Real-world Citrix, IGEL, and end-user computing experience from a Senior EUC and Workplace Consultant.{%- endcapture -%}
     {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
   {%- elsif page.layout == 'tag' -%}
-    {%- capture custom_desc -%}EUC Insights posts tagged {{ page.title }}. Real-world Citrix, IGEL, and end-user computing knowledge from a Senior EUC and Workplace Consultant.{%- endcapture -%}
+    {%- capture custom_desc -%}EUC Insights posts tagged {{ page.title }}. Real-world Citrix, IGEL, and end-user computing experience from a Senior EUC and Workplace Consultant.{%- endcapture -%}
     {%- assign seo_tags = seo_tags | replace: site.description, custom_desc -%}
   {%- endif %}
   {{ seo_tags }}

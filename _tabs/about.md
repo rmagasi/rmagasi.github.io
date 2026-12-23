@@ -9,7 +9,8 @@ description: "Robert Magasi is a Senior EUC and Workplace Consultant in Wetzikon
   <img src="/assets/img/avatar.jpg" alt="Robert Magasi">
   <div>
     <span class="about-author-name">Robert Magasi</span><br>
-    Senior EUC & Workplace Consultant · Technical Lead · Wetzikon, Switzerland<br>
+    Senior EUC & Workplace Consultant · Technical Lead<br>
+    Wetzikon, Switzerland<br>
     <a href="https://www.linkedin.com/in/robertmagasi/">linkedin.com/in/robertmagasi</a>
   </div>
 </div>
