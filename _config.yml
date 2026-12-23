@@ -24,7 +24,7 @@ analytics:
     id: robertmagasi
 
 # Preview image for every page without an own image
-social_preview_image: /assets/img/og_image.png
+social_preview_image: /assets/img/og_image.png?v=2
 
 # Contents next to the article. Switch it off for one post with `toc: false` in its front matter.
 toc: true
