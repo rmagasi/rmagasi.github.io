@@ -7,7 +7,7 @@
 
 :root {
   --bg: #f8fafc; --surface: #ffffff; --line: #e1e6ed; --dot: #e1e6ed; --text: #1c1e26; --muted: #5b636d;
-  --accent: #0056b2; --accent-hover: #003c82; --tint: #dbeafe; --tint-fg: #1e40af; --signal: #7cc0ff;
+  --accent: #0056b2; --accent-hover: #003c82; --fill: #0056b2; --fill-hover: #003c82; --tint: #dbeafe; --tint-fg: #1e40af; --signal: #7cc0ff;
   --hero: #0056b2; --code-bg: #f6f8fa; --inline-bg: #eef2f7; --shadow: 0 18px 50px rgba(0, 40, 90, .28);
   --tip-bg: #dff6dd; --tip-line: #b5dfb3; --tip-fg: #14662c;
   --info-bg: #e3effd; --info-line: #b9d5f7; --info-fg: #1e40af;
@@ -21,7 +21,7 @@
 }
 :root[data-mode="dark"] {
   --bg: #1c1e26; --surface: #262933; --line: #363a47; --dot: #2b2f3a; --text: #f3f4f6; --muted: #a8b0bb;
-  --accent: #5aa9ff; --accent-hover: #8cc4ff; --tint: #1f3450; --tint-fg: #a9cfff;
+  --accent: #5aa9ff; --accent-hover: #8cc4ff; --fill: #0f5fbd; --fill-hover: #1a6dd0; --tint: #1f3450; --tint-fg: #a9cfff;
   --hero: #0b4a94; --code-bg: #1f222b; --inline-bg: #1f222b; --shadow: 0 18px 50px rgba(0, 0, 0, .45);
   --tip-bg: #1f3324; --tip-line: #35593c; --tip-fg: #7fd694;
   --info-bg: #1f3450; --info-line: #31507a; --info-fg: #a9cfff;
@@ -60,8 +60,7 @@ code, kbd, pre { font-family: var(--mono); }
 .nav { display: flex; gap: 22px; margin-right: 12px; font-size: 15px; }
 .nav a { color: var(--text); text-decoration: none; padding: 10px 0; }
 .nav .ext { white-space: nowrap; }
-.nav .ext svg { margin-left: 4px; }
-.nav a:hover { color: var(--accent); text-decoration: underline; }
+.nav .nav a:hover { color: var(--accent); text-decoration: underline; }
 .nav a[aria-current] { color: var(--accent); font-weight: 600; }
 .icon, .mode { height: 40px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
 .icon { width: 40px; flex: none; padding: 0; display: grid; place-items: center; }
@@ -340,6 +339,15 @@ dialog::backdrop { background: rgba(10, 16, 28, .6); }
   .js .mode-row { display: block; }
   .js #mode-toggle { display: none; }
   html:not(.js) .nav { display: flex; flex-wrap: wrap; }
+}
+/* The one action of the site as a blue button, like on the sister sites. Up to 480px it sits in the menu */
+.cta-btn { flex: none; height: 40px; padding: 0 15px; border-radius: 6px; background: var(--fill); font-size: 14px; font-weight: 600; line-height: 40px; white-space: nowrap; text-decoration: none; }
+.cta-btn, .cta-btn:hover { color: #fff; }
+.cta-btn:hover { background: var(--fill-hover); }
+#nav a.cta-row { display: none; }
+@media (max-width: 480px) {
+  .cta-btn:not(.cta-row) { display: none; }
+  #nav.open a.cta-row { display: block; height: auto; margin-top: 14px; padding: 12px 20px; border: 2px solid var(--fill); border-top: 2px solid var(--fill); font-size: 15px; line-height: 1.6; text-align: center; color: #fff; }
 }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; min-height: 0; padding-block: 44px 52px; }
