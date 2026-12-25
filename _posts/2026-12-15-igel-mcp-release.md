@@ -1,7 +1,7 @@
 ---
 title: "igel-mcp Is Out: Ask Your IGEL UMS Which Setting Really Applies"
 date: 2026-12-15 22:00:00 +0100
-last_modified_at: 2026-12-18 00:00:00 +0100
+last_modified_at: 2026-12-25 00:00:00 +0100
 author: robert
 categories: ["IGEL", "AI"]
 tags: ["igel", "igel-ums", "mcp", "ai", "claude", "open-source", "igel-os-12"]
@@ -17,8 +17,8 @@ In my lab the answer took one sentence. All three devices carry a keyboard layou
 
 That question is why igel-mcp looks different from what I announced in [November](/posts/igel-ums-mcp-server/). It's public now, version 0.1.0, open source under Apache 2.0: [github.com/rmagasi/igel-mcp](https://github.com/rmagasi/igel-mcp). Since 18 December the project also has a website, [igel-mcp.com](https://igel-mcp.com). You can download the installer from the [releases page](https://github.com/rmagasi/igel-mcp/releases).
 
-> **Update, 16 December:** version 0.1.1 fixes a bug in the setup wizard of 0.1.0 that could stop the workspace of Claude Desktop from starting. Use the newest release. If you ran the 0.1.0 wizard, the repair is in the [troubleshooting page](https://github.com/rmagasi/igel-mcp/blob/main/docs/troubleshooting.md#claude-desktops-workspace-no-longer-starts-after-igel-mcp-010).
-{: .prompt-danger }
+> **Update, 25 December:** the current version is 0.1.4. From this version on the Windows files are signed, Windows shows the publisher "Open Source Developer Robert Daniel Magasi". Use the newest release. The first two versions had bugs in the setup: the wizard of 0.1.0 could stop the workspace of Claude Desktop from starting, and an update with 0.1.0 or 0.1.1 while igel-mcp was running could leave a broken install. The repairs for both are in the [troubleshooting page](https://github.com/rmagasi/igel-mcp/blob/main/docs/troubleshooting.md).
+{: .prompt-info }
 
 > **First release, not production ready.** This is the very first public version of igel-mcp, and I expect issues. Try it in a lab first, with a UMS you have a backup of. If something breaks or an answer looks wrong, please [open an issue on GitHub](https://github.com/rmagasi/igel-mcp/issues). That's how it gets fixed.
 {: .prompt-warning }
