@@ -37,7 +37,7 @@ layout: default
             <p>This post is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> by the author.</p>
             <p class="share-icons">Share:
               {% capture t %}{{ page.title }} - {{ site.title }}{% endcapture %}{% assign t = t | url_encode %}{% assign u = page.url | absolute_url | url_encode %}
-              {% for s in site.data.share.platforms %}<a href="{{ s.link | replace: 'TITLE', t | replace: 'URL', u | escape }}" target="_blank" rel="noopener">{{ s.type }}</a> {% endfor %}<button type="button" id="copy-link">Copy link</button></p>
+              {% for s in site.data.share.platforms %}<a href="{{ s.link | replace: 'TITLE', t | replace: 'URL', u | escape }}" target="_blank" rel="noopener" aria-label="{{ s.type }}, opens in a new tab">{{ s.type }}</a> {% endfor %}<button type="button" id="copy-link">Copy link</button></p>
           </div>
         </div>
       </article>
