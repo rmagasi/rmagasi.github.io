@@ -51,10 +51,24 @@ jobs:
       # - 429 "too many requests" answers, they say nothing about the link
       - name: Check links
         run: |
-          bundle exec htmlproofer _site \
-            --checks Links \
-            --ignore-files "/editor\//" \
-            --ignore-urls "/^https:\/\/(twitter\.com\/intent|www\.facebook\.com\/sharer|t\.me\/share|www\.reddit\.com\/submit|www\.linkedin\.com|www\.hattrick\.org)/,/^http:\/\/(127\.0\.0\.1|0\.0\.0\.0|localhost)/" \
-            --ignore-status-codes "429,999" \
-            --typhoeus '{"followlocation":true,"connecttimeout":15,"timeout":40}' \
-            --hydra '{"max_concurrency":8}'
+          # A site can be down for a few minutes, so a failed check is
+          # repeated. Only a link that is still broken on try 3 fails the run.
+          for try in 1 2 3
+          do
+            if bundle exec htmlproofer _site \
+              --checks Links \
+              --ignore-files "/editor\//" \
+              --ignore-urls "/^https:\/\/(twitter\.com\/intent|www\.facebook\.com\/sharer|t\.me\/share|www\.reddit\.com\/submit|www\.linkedin\.com|www\.hattrick\.org)/,/^http:\/\/(127\.0\.0\.1|0\.0\.0\.0|localhost)/" \
+              --ignore-status-codes "429,999" \
+              --typhoeus '{"followlocation":true,"connecttimeout":15,"timeout":40}' \
+              --hydra '{"max_concurrency":8}'
+            then
+              exit 0
+            fi
+            echo "Try $try of 3 found broken links"
+            if [ "$try" -lt 3 ]
+            then
+              sleep 600
+            fi
+          done
+          exit 1
